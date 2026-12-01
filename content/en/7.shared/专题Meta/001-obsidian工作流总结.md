@@ -20,6 +20,32 @@ Each episode in the video collection covered one piece of the system. This page 
 
 Improvements added after the videos came out, newest first. "Related" lists the episodes each one touches; those episode pages show it automatically at the bottom.
 
+- **2026-12-02 · Publishing · New**: the Bilibili/YouTube videos embedded in the blog are checked automatically every day; if one is deleted, made private, or has a mistyped ID, a pop-up says so before a reader has to. Related: [[en/7.shared/视频Meta/005-写笔记=更新博客|episode 005]]
+
+  Two layers: before going live, each page's video ID format is checked (Bilibili is BV plus 10 characters, YouTube is 11), so even a stray `/` gets caught; then once a day each ID is checked with both platforms to see whether the video still exists and can be embedded, see [check-video-sources.mjs](https://github.com/jady21a/quartz/blob/main/scripts/check-video-sources.mjs). If YouTube is unreachable because no proxy is on, it is only logged, not counted as a failure.
+
+- **2026-12-02 · Publishing · New**: notes still marked as drafts can be opened on your own computer at the real URL for screen recording, while everyone else still sees the live site without them. Related: [[en/7.shared/视频Meta/005-写笔记=更新博客|episode 005]]
+
+  How it works: build a copy that includes drafts on your machine, then point your own domain at it on this computer only, so the address bar still shows the real URL with the padlock.
+
+  1. Build with `QUARTZ_KEEP_DRAFTS=1` to keep drafts (see [draft.ts](https://github.com/jady21a/quartz/blob/main/quartz/plugins/filters/draft.ts) for the change), into a separate folder so it never mixes with the real build
+  2. Use mkcert to issue a local certificate for your domain, add `127.0.0.1 your-domain` to hosts, and start a local HTTPS server; see [preview-server.mjs](https://github.com/jady21a/quartz/blob/main/scripts/preview-server.mjs)
+  3. If a proxy app is running, add your domain to its skip-proxy (bypass) list, or the browser goes around hosts and opens the live site
+  4. When you are done, delete the hosts line, or you will keep seeing your old local copy
+
+- **2026-12-02 · Daily execution · Improved**: when an unfinished task carries over to the next day, the indented notes under it come along too, instead of just the task line. Related: [[en/7.shared/视频Meta/001-自动继承昨日任务|episode 001]]
+
+  Indent the notes with a Tab or at least two spaces, right under the task with no blank line in between. The code is `getUncheckedTasks` in the [[daily|daily template]]; replace that whole part.
+
+- **2026-12-02 · Project progress · Improved**: main-project pages became "ongoing projects": they state upkeep standards instead of an end date, and anything with a finish line becomes a sub-project listed in a Bases table. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
+
+  Each page has five sections: upkeep standards (3 at most), sub-projects, reference, to-do, done. The old dataviewjs task table, stats code and TASK queries are gone. To wire up sub-projects:
+
+  1. in your project .base file, add a table view filtered by `file.inFolder("4.Projects/II.tasks")` and `project == this.project`, and name it "本项目task"
+  2. under "sub-projects", put only `![[项目.base#本项目task]]`; when embedded, `this` means the current project page. Each task's `project` property must match the project page
+
+  Earlier: on 11-11 the task table moved from dataview to Bases, so completion, mood and check can be edited right in the table.
+
 - **2026-12-01 · Project progress · New**: tasks you check off on a project page move themselves under the page's "Done" heading a few seconds later, so the to-do area only shows what is left. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
 
   1. Install [Todo Done Mover](https://community.obsidian.md/plugins/todo-done-mover) from Community plugins, turn on auto mode, and set the target heading (I use 「已完成」, "done")
@@ -47,15 +73,6 @@ Improvements added after the videos came out, newest first. "Related" lists the 
   3. python3 installed on your computer; on mobile, or without it, the activity heatmap falls back to counting by last-modified time
 
   To see exactly which files changed on a given day, the vault needs to be under git.
-
-- **2026-11-11 · Project progress · Improved**: the task table on each main-project page moved to Bases, so completion, mood and check can be edited right in the table. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
-
-  This assumes each task has a `project` property matching the main-project page's `project`. Steps:
-
-  1. in your project .base file, add a table view filtered by `file.inFolder("4.Projects/II.tasks")` and `project == this.project`, and name it "本项目task"
-  2. replace the old dataview table on the project page with `![[项目.base#本项目task]]`; when embedded, `this` means the current project page
-
-  All projects share this one view, so columns change in one place.
 
 - **2026-11-11 · Homepage · Improved**: the Projects card and "Recent notes" on the homepage moved to Bases, so new projects show up on their own instead of being linked by hand. Related: [[en/7.shared/视频Meta/010-Obsidian homepage|episode 010]]
 

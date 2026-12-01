@@ -228,6 +228,14 @@ function checkPage(sig) {
       )
     else if (!p.hasFrame) problems.push(`播放器${at}初始化了但没渲染出播放元素`)
     else if (!p.youtube && !p.bilibili) problems.push(`播放器${at}没拿到任何视频源 ID`)
+    // ID 格式:播放器会把整串原样拼进嵌入地址,多一个字符(2026-12-02 的 005 是 BV 号尾巴多了个 /)
+    // 页面照样"渲染成功",但点开是坏的。空值和占位词由上面的占位判断管,这里跳过。
+    const PLACEHOLDERS = ["video_id", "youtube_id", "youtubeid", "bilibili_id", "bilibiliid", "bvid", "bv_id"]
+    const bad = (id, re) => id && !PLACEHOLDERS.includes(id.toLowerCase()) && !re.test(id)
+    if (bad(p.bilibili, /^BV[0-9A-Za-z]{10}$/))
+      problems.push(`播放器${at}的 B站 ID 格式不对:「${p.bilibili}」(应为 BV + 10 位字母数字,查多余的 / 或空格)`)
+    if (bad(p.youtube, /^[A-Za-z0-9_-]{11}$/))
+      problems.push(`播放器${at}的 YouTube ID 格式不对:「${p.youtube}」(应为 11 位,查多余的 / 或空格)`)
   })
   for (const [name, containers] of Object.entries(sig.galleries)) {
     containers.forEach((c, i) => {

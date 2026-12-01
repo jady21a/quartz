@@ -21,6 +21,32 @@ draft:
 
 视频发布后陆续加上的改进,新的在前。每条末尾的「相关」是它涉及的视频,那几期的视频页底部会自动列出这条。
 
+- **2026-12-02 · 对外输出 · 新增**:博客里嵌的 B站/YouTube 视频每天自动检查一遍,哪期被删、设私密或编号写错就弹窗提醒,不用等读者来说播不了。 相关:[[7.shared/视频Meta/005-写笔记=更新博客|005 期]]
+
+  分两道:上线前检查每页的视频编号格式(B站是 BV 加 10 位,YouTube 是 11 位),多打一个 `/` 也会被拦下;每天再拿编号去问两个平台视频还在不在、能不能嵌入,脚本见 [check-video-sources.mjs](https://github.com/jady21a/quartz/blob/main/scripts/check-video-sources.mjs)。没开代理连不上 YouTube 时只记一笔,不算失败。
+
+- **2026-12-02 · 对外输出 · 新增**:标成草稿、还没公开的笔记,可以先在自己电脑上用真网址打开来录屏,别人访问看到的还是线上那份。 相关:[[7.shared/视频Meta/005-写笔记=更新博客|005 期]]
+
+  原理:在本机带草稿构建一份,再让自己的域名只在这台电脑上指向它,地址栏照样是真网址、带小锁。
+
+  1. 构建时加 `QUARTZ_KEEP_DRAFTS=1` 保留草稿(改法见 [draft.ts](https://github.com/jady21a/quartz/blob/main/quartz/plugins/filters/draft.ts)),输出到单独的文件夹,别和正式构建混在一起
+  2. 用 mkcert 给域名签一张本机证书,hosts 加一行 `127.0.0.1 你的域名`,再起本地 HTTPS 服务,见 [preview-server.mjs](https://github.com/jady21a/quartz/blob/main/scripts/preview-server.mjs)
+  3. 开着代理软件的话,把域名加进它的「跳过代理」名单,不然浏览器会绕过 hosts,打开的还是线上
+  4. 录完删掉 hosts 那一行,不然你自己看到的一直是本地旧版
+
+- **2026-12-02 · 每日执行 · 优化**:没做完的任务被带到第二天时,写在它下面的缩进说明也一起带过去,不再只剩一行标题。 相关:[[7.shared/视频Meta/001-自动继承昨日任务|001 期]]
+
+  说明行要用 Tab 或至少两个空格缩进,紧贴在任务下面,中间别空行。代码见 [[daily|daily 模板]]里的 `getUncheckedTasks`,整段替换即可。
+
+- **2026-12-02 · 项目推进 · 优化**:主项目页改成「长期项目」:只写维护标准、不写结束日,有终点的事拆成子项目,列在 Bases 表里。 相关:[[7.shared/视频Meta/008-项目管理|008 期]]
+
+  页面分五节:维护标准(最多 3 条)、子项目、资料、待办、已完成;原来的 dataviewjs 任务表、统计代码和 TASK 查询都删掉。子项目这样接:
+
+  1. 在项目的 .base 文件里加一个表格视图,筛选 `file.inFolder("4.Projects/II.tasks")` 和 `project == this.project`,命名为「本项目task」
+  2. 「子项目」下面只放 `![[项目.base#本项目task]]`,嵌入时 `this` 指当前项目页;前提是 task 属性里的 `project` 和项目页一致
+
+  此前:11-11 任务表从 dataview 换成 Bases,完成度、心情、check 能直接在表格里改。
+
 - **2026-12-01 · 项目进度 · 新增**:项目页里勾掉的任务,停手几秒后会自己挪到页面的「已完成」标题下,待办区只剩没做完的。 相关:[[7.shared/视频Meta/008-项目管理|008 期]]
 
   1. 在第三方插件市场装 [Todo Done Mover](https://community.obsidian.md/plugins/todo-done-mover),设置里打开自动模式,目标标题填「已完成」
@@ -48,15 +74,6 @@ draft:
   3. 电脑上装好 python3;手机上或没装时,活跃度热力图会自动退回按修改时间来数
 
   想看某天具体修改了哪些文件,库需要用 git 管理。
-
-- **2026-11-11 · 项目推进 · 优化**:主项目页的任务表换成 Bases,完成度、心情、check 能直接在表格里改。 相关:[[7.shared/视频Meta/008-项目管理|008 期]]
-
-  前提是 task 的属性里写了 `project`,和主项目页的 `project` 一致。做法:
-
-  1. 在项目的 .base 文件里加一个表格视图,筛选 `file.inFolder("4.Projects/II.tasks")` 和 `project == this.project`,命名为「本项目task」
-  2. 项目页原来的 dataview 表换成 `![[项目.base#本项目task]]`,嵌入时 `this` 指当前项目页
-
-  所有项目共用这一个视图,改列只改一处。
 
 - **2026-11-11 · 首页 · 优化**:首页的项目卡和「最近笔记」换成 Bases,新建的项目会自动出现,不用手动加链接。 相关:[[7.shared/视频Meta/010-Obsidian homepage|010 期]]
 

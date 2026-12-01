@@ -19,7 +19,7 @@ const baseDate = moment(tp.file.title, "YYYY-MM-DD", true).isValid()
     : moment();
 let tomorrowGoals = "";
 let pastGoalsBlock = "";
-let carriedForwardBlock = "";
+let carriedBlocks = [];
 let foundDate = null;
 let daysAgo = 0;
 
@@ -28,14 +28,32 @@ function getSection(content, heading) {
     return match ? match[1].trim() : "";
 }
 
+// 返回未完成任务"块":任务行 + 紧跟其下的缩进行(说明文字、子任务),整块一起继承
 function getUncheckedTasks(block) {
-    return block
-        .split('\n')
+    const blocks = [];
+    let cur = null;
+    for (const raw of block.split('\n')) {
         // 行首最多 1 个空格仍算同级任务(子任务至少缩进 2 格),手滑多敲的空格顺手剥掉
-        .map(line => line.trimEnd().replace(/^ (?=- )/, ""))
-        .filter(line => /^- \[ \] .+/.test(line))
-        .join('\n');
+        const line = raw.trimEnd().replace(/^ (?=- )/, "");
+        if (/^- \[ \] .+/.test(line)) {
+            cur = [line];
+            blocks.push(cur);
+        } else if (cur && /^(\t| {2,})\S/.test(line)) {
+            cur.push(line);
+        } else {
+            cur = null;
+        }
+    }
+    return blocks.map(b => b.join('\n'));
 }
+
+const headLine = (block) => block.split('\n')[0];
+const blockKey = (block) => stripSince(headLine(block));
+// 来源日期只挂在任务行上,缩进说明原样跟随
+const withSince = (block, date) => {
+    const [head, ...rest] = block.split('\n');
+    return [SINCE_RE.test(head) ? head : `${head} [since:: ${date}]`, ...rest].join('\n');
+};
 
 function getTomorrowGoals(block) {
     return block
@@ -46,10 +64,10 @@ function getTomorrowGoals(block) {
         .trim();
 }
 
-function dedupeLines(lines) {
-    return lines
-        .filter(line => line.trim())
-        .filter((line, index, arr) => arr.findIndex(item => stripSince(item) === stripSince(line)) === index);
+function dedupeBlocks(blocks) {
+    return blocks
+        .filter(b => b.trim())
+        .filter((b, index, arr) => arr.findIndex(item => blockKey(item) === blockKey(b)) === index);
 }
 
 for (let i = 1; i <= MAX_DAYS; i++) {
@@ -70,24 +88,23 @@ for (let i = 1; i <= MAX_DAYS; i++) {
             .filter(Boolean)
     );
 
-    const candidatePastGoalsBlock = dedupeLines([
-        ...getUncheckedTasks(getSection(content, "今日目标")).split('\n'),
-        ...getUncheckedTasks(getSection(content, "往日目标")).split('\n'),
+    const candidatePastBlocks = dedupeBlocks([
+        ...getUncheckedTasks(getSection(content, "今日目标")),
+        ...getUncheckedTasks(getSection(content, "往日目标")),
     ])
-        .filter(line => !tomorrowLines.has(stripSince(line)))
-        .join('\n');
+        .filter(b => !tomorrowLines.has(blockKey(b)));
+    const candidatePastGoalsBlock = candidatePastBlocks.join('\n');
 
-    const candidateCarriedForwardBlock = dedupeLines([
-        ...getUncheckedTasks(getSection(content, "今日记录")).split('\n'),
-        ...getUncheckedTasks(getSection(content, "延续目标")).split('\n'),
+    const candidateCarriedBlocks = dedupeBlocks([
+        ...getUncheckedTasks(getSection(content, "今日记录")),
+        ...getUncheckedTasks(getSection(content, "延续目标")),
     ])
-        .filter(line => !tomorrowLines.has(stripSince(line)))
-        .join('\n');
+        .filter(b => !tomorrowLines.has(blockKey(b)));
 
-    if (candidateTomorrowGoals || candidatePastGoalsBlock || candidateCarriedForwardBlock) {
+    if (candidateTomorrowGoals || candidatePastGoalsBlock || candidateCarriedBlocks.length) {
         tomorrowGoals = candidateTomorrowGoals;
         pastGoalsBlock = candidatePastGoalsBlock;
-        carriedForwardBlock = candidateCarriedForwardBlock;
+        carriedBlocks = candidateCarriedBlocks;
         foundDate = targetDate;
         daysAgo = i;
         break;
@@ -97,11 +114,10 @@ for (let i = 1; i <= MAX_DAYS; i++) {
 // 给延续任务补 [since::] 来源日期,按 STALE_DAYS 分流:新鲜的进日记,过期的移积压池
 const freshCarried = [];
 const staleCarried = [];
-for (const raw of carriedForwardBlock.split('\n')) {
-    if (!raw.trim()) continue;
-    const line = SINCE_RE.test(raw) ? raw : `${raw} [since:: ${foundDate}]`;
-    const since = moment(line.match(SINCE_RE)[1], "YYYY-MM-DD");
-    (baseDate.diff(since, 'days') > STALE_DAYS ? staleCarried : freshCarried).push(line);
+for (const raw of carriedBlocks) {
+    const block = withSince(raw, foundDate);
+    const since = moment(headLine(block).match(SINCE_RE)[1], "YYYY-MM-DD");
+    (baseDate.diff(since, 'days') > STALE_DAYS ? staleCarried : freshCarried).push(block);
 }
 if (staleCarried.length) {
     let backlog = app.vault.getAbstractFileByPath(BACKLOG_PATH);
@@ -110,10 +126,14 @@ if (staleCarried.length) {
             `# 积压池\n\n超过 ${STALE_DAYS} 天未完成的延续目标由 daily 模板自动移入,周复盘收网。要复活的任务加 [scheduled:: ] 或手动移回日记。\n`);
     }
     const backlogContent = await app.vault.read(backlog);
-    const toAppend = staleCarried.filter(l => !backlogContent.includes(stripSince(l)));
+    const toAppend = staleCarried.filter(b => !backlogContent.includes(blockKey(b)));
     if (toAppend.length) {
+        const shelve = (b) => {
+            const [head, ...rest] = b.split('\n');
+            return [`${head} [搁置:: ${baseDate.format("YYYY-MM-DD")}]`, ...rest].join('\n');
+        };
         await app.vault.modify(backlog,
-            backlogContent.trimEnd() + "\n" + toAppend.map(l => `${l} [搁置:: ${baseDate.format("YYYY-MM-DD")}]`).join("\n") + "\n");
+            backlogContent.trimEnd() + "\n" + toAppend.map(shelve).join("\n") + "\n");
     }
 }
 

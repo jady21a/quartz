@@ -1,8 +1,5 @@
 ````
 <%*
-// 分流入口:分类 = a2 → 视频任务模板(task-video - template);其余分类走下方通用流程。
-// 注意:本文件不能出现静态文本——a2 分支 include 后 return,但静态文本不受 return
-// 控制、会照样拼进输出,所以通用内容也全部经 tR 拼接。
 // 1. 确定类型:新建前正在看的是主项目页(4.Projects/I.projects/ 下 type: main-project),
 //    就直接用它的编号前缀(如 a3.AI探索 → a3),不再弹窗;否则照旧问。
 //    新建笔记时它自己已成为活动文件,所以从「最近打开」里取第一个不是它的文件。
@@ -23,13 +20,6 @@ if (type === null) {
   return;
 }
 
-// a2 默认视频任务,整体交给视频模板渲染(独立文件,单独维护)
-if (type === "a2") {
-  tR += await tp.file.include("[[task-video - template]]");
-  // 必须 return tR:裸 return 会让模板输出变成 undefined,
-  // Templater 2.16 把它当解析失败，直接删掉刚建的文件(2026-11-20 踩过)。
-  return tR;
-}
 
 // 2. 自动匹配同名 project
 let matchedProject = "";
