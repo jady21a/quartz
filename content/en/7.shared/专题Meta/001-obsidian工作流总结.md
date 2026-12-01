@@ -20,6 +20,13 @@ Each episode in the video collection covered one piece of the system. This page 
 
 Improvements added after the videos came out, newest first. "Related" lists the episodes each one touches; those episode pages show it automatically at the bottom.
 
+- **2026-12-01 · Project progress · New**: tasks you check off on a project page move themselves under the page's "Done" heading a few seconds later, so the to-do area only shows what is left. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
+
+  1. Install [Todo Done Mover](https://community.obsidian.md/plugins/todo-done-mover) from Community plugins, turn on auto mode, and set the target heading (I use 「已完成」, "done")
+  2. Add that heading to the project page as `## 已完成`; checked tasks, sub-items included, move under it
+
+  I run a modified version: it waits 3 seconds after you stop, leaves the task your cursor is in, and only works on project pages, so a misclick can still be undone.
+
 - **2026-11-21 · The whole bundle · New**: when the template vault gets a new version, update it from inside the vault instead of downloading again. Files you changed and notes you wrote are never overwritten. Related: [[en/7.shared/视频Meta/011-obsidian开箱即用模板库|episode 011]]
 
   Prerequisite: from v1.1.0 the template vault ships with the Vault Updater plugin. On v1.0.0, first download `vault-updater.zip` from [Releases](https://github.com/jady21a/obsidian-workflow-vault/releases), unzip it into the vault's `.obsidian/plugins/`, and enable it under Community plugins.
