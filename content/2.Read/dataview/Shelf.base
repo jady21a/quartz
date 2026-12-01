@@ -1,7 +1,9 @@
 filters:
-  or:
-    - file.hasTag("book")
-    - file.hasTag("movies")
+  and:
+    - or:
+        - file.hasTag("book")
+        - file.hasTag("movies")
+    - if(note.录屏隐藏, false, true)
 formulas:
   cover: link(封面)
   用时: if(开始阅读 && 结束阅读, (date(结束阅读) - date(开始阅读)).days + " 天", "")

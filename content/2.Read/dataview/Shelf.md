@@ -23,7 +23,7 @@ table without ID
 	"结束阅读：" + choice(结束阅读, 结束阅读, "—") as "结束",
 	"阅读用时:" + choice(结束阅读 AND 开始阅读, date(结束阅读) - date(开始阅读), "—") as "用时"
 from "2.Read"
-where contains(阅读状态,"正在阅读")
+where contains(阅读状态,"正在阅读") AND 录屏隐藏 != true
 sort 添加时间 desc
 ```
 
@@ -35,7 +35,7 @@ sort 添加时间 desc
 ## 已读完
 ```dataviewjs
 let books = dv.pages("#book")
-    .where(b => b.阅读状态 == "已读完")
+    .where(b => b.阅读状态 == "已读完" && b.录屏隐藏 !== true)
     .sort(b => b.结束阅读, 'asc'); // 升序
 dv.paragraph("📚 已读完数量：" + books.length);
 
@@ -59,7 +59,7 @@ table without ID
 	"阅读用时:"+(date(结束阅读) - date(添加时间))
 from "2.Read/douban" 
 SORT 结束阅读 desc //asc
-where contains(阅读状态,"已读完")
+where contains(阅读状态,"已读完") AND 录屏隐藏 != true
 
 ```
 
@@ -80,7 +80,7 @@ where contains(阅读状态,"已读完")
 > 	"添加时间："+添加时间,
 > 	"结束阅读："+结束阅读
 > from "2.Read/douban" 
-> where contains(阅读状态,"未开始")
+> where contains(阅读状态,"未开始") AND 录屏隐藏 != true
 > ```
 
 
@@ -101,7 +101,7 @@ where contains(阅读状态,"已读完")
 > 	"添加时间："+添加时间,
 > 	"结束阅读："+结束阅读
 > from "2.Read/douban" 
-> where contains(阅读状态,"未读完")
+> where contains(阅读状态,"未读完") AND 录屏隐藏 != true
 > ```
 
 
@@ -124,7 +124,7 @@ where contains(阅读状态,"已读完")
 > 	"阅读用时:"+(date(结束阅读) - date(添加时间))
 > from "2.Read/douban" 
 > SORT 结束阅读 desc //asc
-> where contains(阅读状态,"概览")
+> where contains(阅读状态,"概览") AND 录屏隐藏 != true
 > ```
 
 > [!note]- 书库
@@ -144,4 +144,5 @@ where contains(阅读状态,"已读完")
 > 	"添加时间："+添加时间,
 > 	"结束阅读："+结束阅读
 > from "2.Read/douban"  & #book
+> where 录屏隐藏 != true
 > ```
