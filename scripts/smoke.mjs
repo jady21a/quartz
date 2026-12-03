@@ -26,6 +26,7 @@ import fs from "node:fs"
 import path from "node:path"
 import http from "node:http"
 import { fileURLToPath } from "node:url"
+import { execFileSync } from "node:child_process"
 import { chromium } from "playwright"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -41,6 +42,12 @@ const ONLINE = !!process.env.SMOKE_BASE_URL
 const CONCURRENCY = ONLINE ? 2 : 4
 const NAV_TIMEOUT = ONLINE ? 90000 : 20000
 const READY_TIMEOUT = 15000
+// 一次导航(含重试)超过这个数就记一笔「网速慢」。正常线上一页 2 秒左右;2026-12-02 那轮
+// 本机到站点的连接整段卡住,站内每个文件都要 50~80 秒,一页 20~150 秒,35 页跑不完 40 分钟,
+// 看门狗却报成「浏览器卡死」。攒够 SLOW_NAV_LIMIT 页就判定是网速问题,不是站点或浏览器坏了。
+const SLOW_NAV_MS = 30000
+const SLOW_NAV_LIMIT = 3
+let slowNavs = 0
 
 // 容器选择器 → 渲染完成后卡片所在的容器 class(gallery.js 里的 gridClass)
 const GALLERY_KINDS = [
@@ -156,10 +163,15 @@ async function inspect(context, base, url, origin) {
 
   try {
     // 导航失败重试一次:线上偶发的网络抖动不该变成"页面坏了"
+    const navStart = Date.now()
     try {
-      await page.goto(base + url, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT })
-    } catch {
-      await page.goto(base + url, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT })
+      try {
+        await page.goto(base + url, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT })
+      } catch {
+        await page.goto(base + url, { waitUntil: "domcontentloaded", timeout: NAV_TIMEOUT })
+      }
+    } finally {
+      if (ONLINE && Date.now() - navStart > SLOW_NAV_MS) slowNavs++
     }
 
     // 等渲染完成。注意必须等「正面信号」(出现了网格/空态/错误态),不能等「loading 消失」——
@@ -281,12 +293,29 @@ function checkMirror(enSig, zhSig) {
 // 为什么反着来:`npx playwright install chromium` 要从 CDN 拉 ~150MB,本机这条链路经常被
 // 重置、装不上(同 ~/fix-claude-native.sh 治的那个毛病)。系统 Chrome 本来就有,渲染引擎
 // 一样,省掉一个装不上就整条护栏跑不起来的前置依赖。
-async function launchBrowser() {
+// 巡检线上时让浏览器固定走系统代理(Shadowrocket 下发的 127.0.0.1:1082),无视「跳过代理」
+// 例外列表。2026-12-01 为录屏预览把 jz21.eu.org 加进了跳过代理,浏览器改走 TUN 那条路,
+// 次日巡检起就时不时整段卡住;对比测试里强制走代理的 6 轮全跑完,走 TUN 的约 3 轮卡 1 轮。
+// 读 scutil 而不是写死端口:换代理软件/关掉代理时自动跟着变,没有代理就直连。
+function systemProxy() {
   try {
-    return await chromium.launch({ channel: "chrome" })
+    const out = execFileSync("scutil", ["--proxy"], { encoding: "utf-8" })
+    const get = (k) => out.match(new RegExp(`\\b${k} : (\\S+)`))?.[1]
+    if (get("HTTPSEnable") !== "1" || !get("HTTPSProxy") || !get("HTTPSPort")) return undefined
+    return { server: `http://${get("HTTPSProxy")}:${get("HTTPSPort")}` }
+  } catch {
+    return undefined
+  }
+}
+
+async function launchBrowser() {
+  const proxy = ONLINE ? systemProxy() : undefined
+  if (proxy) console.log(`   浏览器走系统代理 ${proxy.server}`)
+  try {
+    return await chromium.launch({ channel: "chrome", proxy })
   } catch (err) {
     try {
-      return await chromium.launch()
+      return await chromium.launch({ proxy })
     } catch {
       console.error(
         "❌ 没有可用的浏览器:系统 Chrome 打不开,playwright 自带 chromium 也没装。\n" +
@@ -437,6 +466,12 @@ async function main() {
     console.error("⏸ 本轮途中系统休眠过,页面超时/渲染没赶上都可能是休眠造成的,结果不作数(退出码 75,调用方会重跑)")
     process.exit(EXIT_SLEPT)
   }
+  // 失败全是「页面打不开」且这轮网速明显慢:是本机到站点的网络问题,不是页面坏了
+  const onlyNavFailures = failures.every((f) => f.problems.every((p) => p.includes("打开页面失败")))
+  if (slowNavs >= SLOW_NAV_LIMIT && onlyNavFailures) {
+    console.error(`🐢 本轮 ${slowNavs} 页打开超过 ${SLOW_NAV_MS / 1000} 秒,失败都是页面打不开:本机到站点网速太慢,结果不作数(退出码 76,调用方会稍后重跑)`)
+    process.exit(EXIT_NET_SLOW)
+  }
   process.exit(1)
 }
 
@@ -454,6 +489,7 @@ async function main() {
 // 退出前 Playwright 的 exit 钩子会顺手杀掉它拉起的浏览器。
 const OVERALL_TIMEOUT_MIN = ONLINE ? 40 : 15
 const EXIT_SLEPT = 75 // EX_TEMPFAIL:quartz-push.sh / quartz-smoke.sh 认这个码
+const EXIT_NET_SLOW = 76 // 网速太慢跑不完/打不开,不是站点坏了;quartz-smoke.sh 认这个码,隔半小时重跑
 let slept = false
 {
   const TICK_MS = 5000, SLEEP_GAP_MS = 30000
@@ -464,10 +500,16 @@ let slept = false
     if (gap > SLEEP_GAP_MS) { slept = true; return }
     awakeMs += gap
     if (awakeMs < OVERALL_TIMEOUT_MIN * 60000) return
-    console.error(slept
-      ? `❌ 冒烟检查整体超时(清醒时间 ${OVERALL_TIMEOUT_MIN} 分钟未结束,途中系统休眠过,多半是休眠后浏览器失联),强制退出`
-      : `❌ 冒烟检查整体超时(清醒时间 ${OVERALL_TIMEOUT_MIN} 分钟未结束,疑似浏览器或页面卡死),强制退出`)
-    process.exit(slept ? EXIT_SLEPT : 1)
+    if (slept) {
+      console.error(`❌ 冒烟检查整体超时(清醒时间 ${OVERALL_TIMEOUT_MIN} 分钟未结束,途中系统休眠过,多半是休眠后浏览器失联),强制退出`)
+      process.exit(EXIT_SLEPT)
+    }
+    if (slowNavs >= SLOW_NAV_LIMIT) {
+      console.error(`🐢 冒烟检查整体超时(清醒时间 ${OVERALL_TIMEOUT_MIN} 分钟未结束,其中 ${slowNavs} 页打开超过 ${SLOW_NAV_MS / 1000} 秒):本机到站点网速太慢,不是浏览器卡死,强制退出`)
+      process.exit(EXIT_NET_SLOW)
+    }
+    console.error(`❌ 冒烟检查整体超时(清醒时间 ${OVERALL_TIMEOUT_MIN} 分钟未结束,页面打开速度正常,疑似浏览器或页面卡死),强制退出`)
+    process.exit(1)
   }, TICK_MS).unref()
 }
 
