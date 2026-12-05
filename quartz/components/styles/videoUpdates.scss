@@ -34,19 +34,19 @@
   }
 }
 
-// 改进条目列表:专题页和视频页共用。不要圆点,条目之间用细线分开
+// 改进条目列表:专题页和视频页共用。不要圆点,也不要分割线:
+// 开头的灰色日期标签已经标出每条从哪开始,条目之间靠比条目内部更大的留白分开
 ul.update-list {
   list-style: none;
-  margin: 0;
+  margin: 0.6rem 0 0;
   padding-left: 0;
 
   & > li {
     margin: 0;
-    padding: 0.7rem 0.2rem;
-    border-top: 1px solid var(--lightgray);
+    padding: 0 0.2rem;
 
-    &:first-child {
-      border-top: none;
+    & + li {
+      margin-top: 1.2rem;
     }
 
     & > p:first-child {
