@@ -7,17 +7,11 @@
   background: var(--light);
 
   h2 {
-    margin: 0.4rem 0 0.6rem;
+    margin: 0.4rem 0 0.2rem;
     font-size: 1.15rem;
   }
 
-  ul {
-    margin: 0;
-    padding-left: 1.2rem;
-  }
-
   li {
-    margin: 0.3rem 0;
     scroll-margin-top: 2rem;
   }
 
@@ -27,20 +21,79 @@
     border-radius: 4px;
   }
 
+  // 底部去专题页的链接:不要内链底色,和条目拉开距离、靠右
   .video-updates-all {
-    margin: 0.6rem 0 0;
+    margin: 0.8rem 0 0;
+    text-align: right;
     font-size: 0.9rem;
+
+    a.internal {
+      background: none;
+      padding: 0;
+    }
   }
+}
+
+// 改进条目列表:专题页和视频页共用。不要圆点,条目之间用细线分开
+ul.update-list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+
+  & > li {
+    margin: 0;
+    padding: 0.7rem 0.2rem;
+    border-top: 1px solid var(--lightgray);
+
+    &:first-child {
+      border-top: none;
+    }
+
+    & > p:first-child {
+      margin: 0;
+    }
+  }
+}
+
+// 「日期 · 环节 · 类型」:小号灰字标签,让第一句本身更显眼
+.update-tag {
+  margin-right: 0.5em;
+  font-size: 0.8em;
+  font-weight: normal;
+  color: var(--gray);
+  white-space: nowrap;
 }
 
 // 改进条目的「展开详情」:专题页和视频页共用
 .update-details {
-  margin: 0.3rem 0 0.6rem;
+  margin: 0.3rem 0 0;
 
   & > summary {
     cursor: pointer;
     color: var(--secondary);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  &[open] > summary .when-closed,
+  &:not([open]) > summary .when-open {
+    display: none;
+  }
+
+  // 展开后的内容退到后面:左边一条竖线,字小一号、颜色淡一点
+  & > .update-details-body {
+    margin: 0.4rem 0 0 0.2rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--lightgray);
+    font-size: 0.92em;
+    color: var(--darkgray);
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
   }
 }
 

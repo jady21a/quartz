@@ -23,7 +23,8 @@ const BLOCKS = new Set(["p", "pre", "ul", "ol", "blockquote", "div", "figure", "
 const isBlank = (n: ElementContent) => n.type === "text" && n.value.trim() === ""
 
 // 拆成「第一句」和「详情」,有详情就把它包进 <details>(原地改,专题页本身也折叠)
-function foldDetails(li: Element, label: string): ElementContent[] {
+// summary 里放两句文字,CSS 按 details 开合只显示其中一句(展开详情 / 收起详情)
+function foldDetails(li: Element, [show, hide]: [string, string]): ElementContent[] {
   const kids = li.children
   let summary: ElementContent[]
   let rest: ElementContent[]
@@ -45,13 +46,33 @@ function foldDetails(li: Element, label: string): ElementContent[] {
         tagName: "details",
         properties: { className: ["update-details"] },
         children: [
-          { type: "element", tagName: "summary", properties: {}, children: [{ type: "text", value: label }] },
-          ...rest,
+          {
+            type: "element",
+            tagName: "summary",
+            properties: {},
+            children: [
+              { type: "element", tagName: "span", properties: { className: ["when-closed"] }, children: [{ type: "text", value: show }] },
+              { type: "element", tagName: "span", properties: { className: ["when-open"] }, children: [{ type: "text", value: hide }] },
+            ],
+          },
+          { type: "element", tagName: "div", properties: { className: ["update-details-body"] }, children: rest },
         ],
       },
     ]
   }
   return summary
+}
+
+// 开头加粗的「日期 · 环节 · 类型」标成小号灰字标签,去掉它后面的冒号,让第一句本身更显眼
+function markTag(li: Element) {
+  const first = li.children.find((k) => !isBlank(k))
+  const inline = first?.type === "element" && first.tagName === "p" ? first.children : li.children
+  const i = inline.findIndex((k) => !isBlank(k))
+  const tag = inline[i]
+  if (tag?.type !== "element" || tag.tagName !== "strong") return
+  tag.properties = { ...tag.properties, className: ["update-tag"] }
+  const next = inline[i + 1]
+  if (next?.type === "text") next.value = next.value.replace(/^\s*[:：]\s*/, "")
 }
 
 // 「相关:」后面的视频链接直接跳到那一期视频页底部的这一条;作者自己写了 # 锚点的照旧
@@ -101,7 +122,8 @@ export const VideoUpdates: QuartzTransformerPlugin = () => ({
           // 编号从最旧的一条数起,新条目加在最上面也不会让旧条目的编号变
           const id = `update-${total - entries.length}`
           pointToEntry(li, id)
-          const summary = foldDetails(li, isEn ? "Details" : "展开详情")
+          markTag(li)
+          const summary = foldDetails(li, isEn ? ["Show details", "Hide details"] : ["展开详情", "收起详情"])
           const slugs = new Set<FullSlug>()
           const walk = (n: ElementContent) => {
             if (n.type !== "element") return
@@ -115,6 +137,7 @@ export const VideoUpdates: QuartzTransformerPlugin = () => ({
           entries.push({ slugs: [...slugs], node })
         }
         file.data.videoUpdates = entries
+        list.properties = { ...list.properties, className: ["update-list"] }
 
         // 拆好条目之后再折叠专题页本身,视频页拿到的仍是全部条目
         const items = list.children.filter((n) => n.type === "element" && n.tagName === "li")
@@ -128,7 +151,7 @@ export const VideoUpdates: QuartzTransformerPlugin = () => ({
             properties: { className: ["update-older"] },
             children: [
               { type: "element", tagName: "summary", properties: {}, children: [{ type: "text", value: label }] },
-              { type: "element", tagName: "ul", properties: {}, children: older },
+              { type: "element", tagName: "ul", properties: { className: ["update-list"] }, children: older },
             ],
           })
         }

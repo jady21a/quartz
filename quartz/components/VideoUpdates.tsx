@@ -24,7 +24,7 @@ function rehome(node: ElementContent, current: FullSlug): ElementContent {
 
 // 视频页的读者已经在这一期上,条目要换成「这一期」的口吻:
 // 去掉开头日期后的环节名(「2026-11-09 · 首页」→「2026-11-09」),
-// 「相关:」里去掉指向本页的链接、剩下的改叫「也涉及:」,详情默认展开。
+// 「相关:」里去掉指向本页的链接、剩下的改叫「也涉及:」。详情和专题页一样默认收起(2026-12-05 用户定)。
 const RELATED = /(相关|Related)\s*[:：]\s*/
 const SEPARATOR = /^[\s、,，]*$/
 
@@ -66,7 +66,6 @@ function episodeEntry(li: Element, current: FullSlug, isEn: boolean): Element {
   const first = li.children.find((n) => n.type === "element")
   const children = li.children.map((n) => {
     if (n.type !== "element") return n
-    if (n.tagName === "details") return { ...n, properties: { ...n.properties, open: true } }
     if (n === first && n.tagName === "p") return { ...n, children: forEpisode(n.children, current, isEn) }
     return n
   })
@@ -94,7 +93,7 @@ const VideoUpdates: QuartzComponent = ({ fileData, allFiles, displayClass }: Qua
   const list: Element = {
     type: "element",
     tagName: "ul",
-    properties: {},
+    properties: { className: ["update-list"] },
     children: entries.map((e) => episodeEntry(rehome(e.node, slug) as Element, slug, isEn)),
   }
   const hubHref =
