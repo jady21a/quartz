@@ -14,10 +14,12 @@ draft: true
 
 ```text
 00:00 引言
-XX:XX 原生卡片的两个坑
-XX:XX 一页总览
-XX:XX 卡片直接改
+{++XX:XX 为什么换 Bases++}
+{~~XX:XX 原生卡片的两个坑~>XX:XX 原生 Bases 的三个问题~~}{>>章节按口播稿六段走<<}
+{--XX:XX 一页总览--}
+{--XX:XX 卡片直接改--}
 XX:XX 影视库
+{++XX:XX 怎么搭++}
 XX:XX 结语
 ```
 
@@ -39,12 +41,13 @@ XX:XX 结语
 
 **Dataview 太卡**。Dataview 的表格每次打开都要现场查询、渲染,书架页一多封面,卡顿非常明显。Bases 是 Obsidian 1.10 起的核心插件,渲染快得多。
 
-**但原生 Bases 卡片有两个坑**:
+**但{~~原生 Bases 卡片有两个坑~>拿原生 Bases 做书架有三个问题~~}**:{>>口播稿讲三个问题,这里少了显示不好看<<}
 
 1. **想看全,得来回切视图**。原生卡片一个视图只能配一套字段,而不同状态的书关心的东西不一样:在读看进度,已读看用时,待读看豆瓣分。结果就是在读一个视图、读完一个视图、未开始又一个视图。
 2. **卡片只读,点哪都跳走**。想把页码改成今天读到的位置,一点卡片就直接打开笔记了。我找了一圈,GoodBases 插件也只做到了表格里直接改,卡片编辑还在它的 roadmap 上。
+{++3. **显示不好看**。卡片上字段名和值上下分两行,很占地方;切换视图的下拉菜单总是高亮第一项,看不出现在在哪个视图。++}
 
-所以我让 AI 写了个小插件 **Editable Cards**,给 Bases 加一种新的视图类型 `editable-cards`:分组显示、每组字段不同、卡片上直接改。
+所以我让 AI 写了个小插件 **Editable Cards**,给 Bases 加一种新的视图类型 `editable-cards`:分组显示、每组字段不同、卡片上直接改{++,字段名和值并排一行,视图下拉也会高亮当前视图++}。
 
 ---
 
@@ -54,7 +57,7 @@ XX:XX 结语
 
 | 组     | 卡片显示的字段                                               | 用来回答         |
 | ------ | ------------------------------------------------------------ | ---------------- |
-| 在读   | 作者、听读、实际听读、进度、页数、开始阅读、距今             | 读到哪、读了多久 |
+| 在读   | 作者、听读、实际听读、{++当前页、++}进度、页数、开始阅读、距今             | 读到哪、读了多久 |
 | 已读   | 作者、方式、听读、实际听读、评分、推荐指数、结束阅读、用时 | 读了几天、值不值 |
 | 待读   | 作者、听读、评分、页数、添加时间                             | 下一本读什么     |
 | 未读完 | 作者、听读、页数、进度、开始阅读、距今                       | 停在哪、搁了多久 |
@@ -79,7 +82,7 @@ XX:XX 结语
 | `formula.*`(公式)    | 只读,随属性自动重算                        |
 | `file.*`、封面、书名 | 只读;点封面或书名打开笔记                  |
 
-比如在读组里一本书原本打算「先听后看」,结果全程是听完的,就在卡片的「实际听读」里填「只听」,回车即可;打开笔记,属性面板里的 `实际听读` 也已经是「只听」。全程不跳转、没有弹窗。
+比如在读组里一本书{~~原本打算「先听后看」,结果全程是听完的,就在卡片的「实际听读」里填「只听」,回车即可;打开笔记,属性面板里的 `实际听读` 也已经是「只听」。~>今天读到了 120 页:点一下卡片上的「currentPage」,它变成输入框,输入 120 回车,进度百分比马上跟着变;打开笔记,属性面板里的 `currentPage` 也已经是 120。~~}{>>和视频演示对齐<<}全程不跳转、没有弹窗。
 
 几个细节:
 
@@ -194,13 +197,13 @@ XX:XX 结语
 | 插件               | 类型     | 作用                                      | 必需 |
 | ------------------ | -------- | ----------------------------------------- | ---- |
 | Bases(数据库)      | 核心插件 | `.base` 视图本体,Obsidian 1.10 起         | 是   |
-| Editable Cards     | 自制     | 可编辑卡片视图:分组、吸顶目录、原地改字段 | 是   |
+| Editable Cards     | 自制     | 可编辑卡片视图:分组、吸顶目录、原地改字段{++,自带美化++} | 是   |
 | Base Source Editor | 社区插件 | 用源码模式改 `.base` 的 YAML              | 可选 |
 
 推荐装 Base Source Editor,是因为 `groupOrders`、`allOrder`、`allSort` 这几个键是 Editable Cards 自己读的,Bases 的「属性」菜单里改不到,只能改 YAML。它要求 Obsidian 1.13.7 以上。
 
 > [!tip] 下载
-> - **Editable Cards**:从 [GitHub Releases](https://github.com/jady21a/obsidian-editable-cards/releases) 下载 `main.js`、`manifest.json`、`styles.css` 三个文件。还没上架社区市场,也可以用 BRAT 安装 `jady21a/obsidian-editable-cards`。
+> - **Editable Cards**:从 [GitHub Releases](https://github.com/jady21a/obsidian-editable-cards/releases) 下载 `main.js`、`manifest.json`、`styles.css` 三个文件。还没上架社区市场,也可以用 BRAT 安装 `jady21a/obsidian-editable-cards`。{++装过 0.1.0 的,更新到 0.1.1 才有字段并排和视图下拉高亮。++}
 > - **两份 `.base`**:见下文[[#配置文件]],复制成同名文件放进库里。
 
 #### 文件放哪
@@ -210,7 +213,7 @@ XX:XX 结语
 | `main.js` `manifest.json` `styles.css` | `.obsidian/plugins/editable-cards/` | 插件本体                              |
 | `bases图书馆.base`                     | 库里任意文件夹                      | 书架总览(卡片)+ 年度书单(表格)        |
 | `bases影视库.base`                     | 库里任意文件夹                      | 影视总览 / 片单 / 口味对照 / 按年代   |
-| `bases-cards-tweak.css`                | `.obsidian/snippets/`               | 可选美化,只影响原生卡片和视图切换下拉 |
+| `bases-cards-tweak.css`                | `.obsidian/snippets/`               | {~~可选美化,只影响原生卡片和视图切换下拉~>可选,把同样的美化用到 Bases 自带的卡片视图~~} |
 
 我自己的两份 `.base` 放在 `2.Read/dataview/`,位置不影响使用。
 
@@ -225,9 +228,9 @@ XX:XX 结语
    - `groupOrders` 下的组名,要和「分组」公式的结果去掉数字前缀后一致:公式写 `1|在读`,这里就写 `在读`。竖线前的数字只决定组的先后,显示时会去掉。
 
    字段名和我的差得多,可以把这一步交给 AI,用[[#让 AI 搭建]]里的提示词 2。
-5. **按组配字段**:在 `groupOrders` 下给每组列出要显示的字段,写法同 `order`;没配的组沿用视图的 `order`。想在卡片上改页码,就把 `currentPage` 放进在读组。
+5. **按组配字段**:在 `groupOrders` 下给每组列出要显示的字段,写法同 `order`;没配的组沿用视图的 `order`。{~~想在卡片上改页码,就把 `currentPage` 放进在读组。~>我的在读组放了 `currentPage`,所以能在卡片上直接改页码;想在别的组改什么字段,就把它加进那组。~~}
 6. **配「全部」**:`allOrder` 是平铺时显示的字段,`allSort: 属性名` 是平铺时的排序(倒序,空值垫底)。
-7. **可选美化**:把 `bases-cards-tweak.css` 放进 `.obsidian/snippets/`,在 `设置 → 外观 → CSS 代码片段` 里启用。它让原生卡片的标签和值并排一行,并修掉视图切换下拉里「看起来总是高亮第一个视图」的问题。
+7. **可选美化**:{++Editable Cards 的卡片已自带美化(字段名和值并排一行、视图下拉高亮当前视图),不用另装。想让 Bases 自带的卡片视图也并排显示,++}把 `bases-cards-tweak.css` 放进 `.obsidian/snippets/`,在 `设置 → 外观 → CSS 代码片段` 里启用。{--它让原生卡片的标签和值并排一行,并修掉视图切换下拉里「看起来总是高亮第一个视图」的问题。--}{>>插件 0.1.1 已自带这两项美化<<}
 
 #### 字段约定
 
@@ -261,7 +264,7 @@ XX:XX 结语
 
 ## 配置文件
 
-下面是我库里正在用的两份,复制后保存成 `bases图书馆.base` 和 `bases影视库.base`(注意扩展名是 `.base`,不是 `.md`)。想在卡片上改页码,把 `currentPage` 加进在读组即可(见[[#步骤]]第 5 步)。
+下面是我库里正在用的两份,复制后保存成 `bases图书馆.base` 和 `bases影视库.base`(注意扩展名是 `.base`,不是 `.md`)。{~~想在卡片上改页码,把 `currentPage` 加进在读组即可~>想在卡片上改别的字段,把它加进对应的组即可~~}(见[[#步骤]]第 5 步)。
 
 > [!example]- bases图书馆.base
 > ```yaml
@@ -336,6 +339,7 @@ XX:XX 结语
 >         - author
 >         - 听读
 >         - 实际听读
+{++>         - currentPage++}
 >         - formula.进度
 >         - totalPage
 >         - 开始阅读
@@ -465,7 +469,7 @@ XX:XX 结语
 >     name: 影视总览
 >     # 以下三个是插件 editable-cards 的自定义键,只能在 YAML 里改,「属性」菜单改不到
 >     groupOrders:
->       在看: [file.name, formula.媒介, formula.题材, formula.导演, formula.豆瓣, formula.地区, formula.年份, state]
+>       在看: [file.name, formula.媒介, formula.题材, formula.导演, formula.豆瓣, formula.地区, formula.年份{--, state--}]{>>和库里配置一致<<}
 >       已看: [file.name, formula.媒介, formula.题材, formula.导演, formula.豆瓣, formula.地区, formula.年份, myRating]
 >       待看: [file.name, formula.媒介, formula.题材, formula.导演, formula.豆瓣, formula.地区, formula.年份]
 >       弃剧: [file.name, formula.媒介, formula.题材, formula.导演, formula.豆瓣, formula.地区, formula.年份]

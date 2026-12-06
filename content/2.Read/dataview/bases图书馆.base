@@ -70,6 +70,7 @@ views:
         - author
         - 听读
         - 实际听读
+        - currentPage
         - formula.进度
         - totalPage
         - 开始阅读
