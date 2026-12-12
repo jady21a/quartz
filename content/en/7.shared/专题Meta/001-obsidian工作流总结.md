@@ -20,9 +20,9 @@ Each episode in the video collection covered one piece of the system. This page 
 
 Improvements added after the videos came out, newest first. "Related" lists the episodes each one touches; those episode pages show it automatically at the bottom.
 
-- **2026-12-12 · Project progress · Improved**: inserting a try entry now opens prompts to fill in the fields directly, so you no longer have to switch to Source mode or risk triggering the unknown-property warning in the Properties panel. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
+- **2026-12-12 · Project progress · Improved**: inserting a try entry now opens a single form and stores each entry as a native text list, so you no longer switch to Source mode or trigger the unknown-property warning. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
 
-  Running the template opens one form with completion, mood, and notes; press Enter to move to the next field or save on the last one (Shift+Enter for a newline), Up/Down arrows to switch fields, and Esc to cancel. Replace your template with the full code in [[try|try template]].
+  Running the template opens one form with completion, mood, and notes; press Enter to move to the next field or save on the last one (Shift+Enter for a newline), Up/Down arrows to switch, and Esc to cancel. Entries are saved as `date | completion | mood | note` strings, staying compatible with old notes and auto-upgrading old task table code. See [[try|try template]] and [[task - template|task-template]].
 
   Earlier: on 09-03, a newly inserted try entry was updated to show up in the task table right away without filling every blank.
 
