@@ -20,6 +20,12 @@ Each episode in the video collection covered one piece of the system. This page 
 
 Improvements added after the videos came out, newest first. "Related" lists the episodes each one touches; those episode pages show it automatically at the bottom.
 
+- **2026-12-12 · Project progress · Improved**: inserting a try entry now opens prompts to fill in the fields directly, so you no longer have to switch to Source mode or risk triggering the unknown-property warning in the Properties panel. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
+
+  Running the template opens one form with completion, mood, and notes; press Enter to move to the next field or save on the last one (Shift+Enter for a newline), Up/Down arrows to switch fields, and Esc to cancel. Replace your template with the full code in [[try|try template]].
+
+  Earlier: on 09-03, a newly inserted try entry was updated to show up in the task table right away without filling every blank.
+
 - **2026-12-02 · Publishing · New**: the Bilibili/YouTube videos embedded in the blog are checked automatically every day; if one is deleted, made private, or has a mistyped ID, a pop-up says so before a reader has to. Related: [[en/7.shared/视频Meta/005-写笔记=更新博客|episode 005]]
 
   Two layers: before going live, each page's video ID format is checked (Bilibili is BV plus 10 characters, YouTube is 11), so even a stray `/` gets caught; then once a day each ID is checked with both platforms to see whether the video still exists and can be embedded, see [check-video-sources.mjs](https://github.com/jady21a/quartz/blob/main/scripts/check-video-sources.mjs). If YouTube is unreachable because no proxy is on, it is only logged, not counted as a failure.
@@ -86,7 +92,6 @@ Improvements added after the videos came out, newest first. "Related" lists the 
 
   Genre, director and country imported from Douban stay as lists.
 
-- **2026-09-03 · Project progress · Improved**: a newly inserted try entry shows up in the task table right away, instead of only after every blank is filled. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
 - **2026-08-07 · Project progress · Fixed**: the "high-priority projects" table in the project overview now hides finished projects correctly — thanks to a Bilibili viewer for the bug report. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
 - **2026-07-06 · Homepage · Fixed**: after downloading the template vault, the word-count heatmap shows data right away, with no more missing vault-stats.json error. Related: [[en/7.shared/视频Meta/010-Obsidian homepage|episode 010]], [[en/7.shared/视频Meta/011-obsidian开箱即用模板库|episode 011]]
 - **2026-07-06 · Project progress · New**: when the task category is a2, a separate video-task template is used instead; every other category still uses the general template. Handy when one kind of task needs its own fields. Related: [[en/7.shared/视频Meta/002-模版自动归档、命名与编号|episode 002]], [[en/7.shared/视频Meta/008-项目管理|episode 008]]
