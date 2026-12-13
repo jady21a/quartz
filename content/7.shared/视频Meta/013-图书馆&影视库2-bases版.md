@@ -2,12 +2,12 @@
 title: 013-图书馆&影视库2-bases版
 tags:
   - video
-videoid:
-bilibiliid:
+videoid: dpp6JAzDSJA
+bilibiliid: BV1azC2z5EGy
 defaultSource: bilibili
 date: 2026-10-29
 category: obsidian
-draft: true
+draft: "true"
 ---
 
 <div class="video-player-container" data-title="图书馆&影视库2-bases版"></div>
