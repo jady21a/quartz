@@ -5,22 +5,19 @@ tags:
 videoid: dpp6JAzDSJA
 bilibiliid: BV1azC2z5EGy
 defaultSource: bilibili
-date: 2026-10-29
+date: 2026-12-17
+publishAt: "2026-12-17 20:45+08:00"
 category: obsidian
-draft: "true"
 ---
 
 <div class="video-player-container" data-title="图书馆&影视库2-bases版"></div>
 
 ```text
-00:00 引言
-{++XX:XX 为什么换 Bases++}
-{~~XX:XX 原生卡片的两个坑~>XX:XX 原生 Bases 的三个问题~~}{>>章节按口播稿六段走<<}
-{--XX:XX 一页总览--}
-{--XX:XX 卡片直接改--}
-XX:XX 影视库
-{++XX:XX 怎么搭++}
-XX:XX 结语
+00:00 新书架一览
+00:26 为什么换成 Bases 书架
+00:54 原生 Bases 的四个问题
+03:03 搭建方法
+05:36 结语
 ```
 
 相关代码:[Editable Cards 插件](https://github.com/jady21a/obsidian-editable-cards)、两份 `.base` 见下文[[#配置文件]]
@@ -32,7 +29,7 @@ XX:XX 结语
 
 在之前的[[7.shared/视频Meta/007-自建个人专属图书馆,douban图片链接失效怎么办|图书馆视频]]里,我分享了用 Dataview 做的图书馆和影视库。当时没选 Bases,是因为 Bases 信息一多就难看,而且一个页面没法把书分类放好,得在好几个视图之间来回切。
 
-但 Dataview 版的书架越用越卡,书一多,光是打开就要转半天。于是我把bases显示的问题解决掉,然后把整个图书馆和影视库都搬到了 Bases。现在打开一页,在读的、读完的、待读的全在这,字段点一下就能改。
+但 Dataview 版的书架越用越卡,书一多,光是打开就要转半天。于是我把 Bases 显示的问题解决掉,然后把整个图书馆和影视库都搬到了 Bases。现在打开一页,在读的、读完的、待读的全在这,字段点一下就能改。
 
 
 ---
@@ -48,7 +45,8 @@ XX:XX 结语
 3. **显示不好看**。卡片上字段名和值上下分两行,很占地方;切换视图的下拉菜单总是高亮第一项,看不出现在在哪个视图。
 
 解决:
-	我用 AI 写了个小插件 **Editable Cards**,给 Bases 加一种新的视图类型 `editable-cards`:分组显示、每组字段不同、卡片上直接改,字段名和值并排一行,视图下拉也会高亮当前视图。
+
+我用 AI 写了个小插件 **Editable Cards**,给 Bases 加一种新的视图类型 `editable-cards`:分组显示、每组字段不同、卡片上直接改,字段名和值并排一行,视图下拉也会高亮当前视图。
 
 ---
 
@@ -114,8 +112,8 @@ XX:XX 结语
 ## 搭建
 
 > [!tip] 搭建方法
-> - bases的更新会放到[[7.shared/视频Meta/011-obsidian开箱即用模板库|011期]]的模板库中
-> 	- 第一次下载:下载 [obsidian-workflow-vault](https://github.com/jady21a/obsidian-workflow-vault),书架和插件都装好了,用obsidian打开就能使用。
+> - Bases 的更新会放到[[7.shared/视频Meta/011-obsidian开箱即用模板库|011期]]的模板库中
+> 	- 第一次下载:下载 [obsidian-workflow-vault](https://github.com/jady21a/obsidian-workflow-vault),书架和插件都装好了,用 Obsidian 打开就能使用。
 > 	- 已经下载过并且想保留自己的改造:先到 [Releases](https://github.com/jady21a/obsidian-workflow-vault/releases) 下载插件 `vault-updater.zip`,解压到库里的 `.obsidian/plugins/`,启用插件。命令面板运行「检查模板库更新」,一键即可更新到最新版。你改过的文件不会被覆盖,新版会另存一份给你对照。
 > - 只想在自己的库里单独搭 Bases 图书馆,两种方法:
 > 	- [[#让 AI 搭建]]:Claude Code / Codex 能一次做完;网页版 AI 帮你改字段
@@ -199,11 +197,12 @@ XX:XX 结语
 | ------------------ | ---- | ---------------------------- | --- |
 | Bases(数据库)         | 核心插件 | `.base` 视图本体,Obsidian 1.10 起 | 是   |
 | Editable Cards     | 自制   | 可编辑卡片视图:分组、吸顶目录、原地改字段,自带美化   | 是   |
+| Base Source Editor | 社区插件 | 在 Obsidian 内直接编辑 `.base` YAML 源码,Obsidian 1.13.7 起 | 可选  |
 
 
 > [!tip] 下载
 > - **Editable Cards**:从 [GitHub Releases](https://github.com/jady21a/obsidian-editable-cards/releases) 下载 `main.js`、`manifest.json`、`styles.css` 三个文件。还没上架社区市场,也可以用 BRAT 安装 `jady21a/obsidian-editable-cards`。
-> - **两份 `.base`**:见下文[[#配置文件]],复制成同名文件放进库里。
+> - **两份 `.base` 与可选 CSS**:见下文[[#配置文件]],复制成同名文件放进对应目录。
 
 #### 文件放哪
 
@@ -244,7 +243,8 @@ XX:XX 结语
 | `currentPage` `totalPage`        | 算进度                                       |
 | `进度`                           | 有值时优先用它,不再按页码算                  |
 | `开始阅读` `结束阅读` `添加时间` | 算用时、距今、读完年份,以及排序              |
-| `score` `myRate` `封面`          | 豆瓣分、推荐指数、卡片封面                   |
+| `author`                         | 作者                                         |
+| `score` `scoreStar` `myRate` `封面` | 豆瓣分、星级评分、推荐指数、卡片封面           |
 
 **影视**(筛选条件:`tags` 含 `movies`)
 
@@ -256,6 +256,7 @@ XX:XX 结语
 | `datePublished`                  | 算年份、年代                           |
 | `genre` `director` `country`     | 题材、导演、地区(各取前几项)           |
 | `开始时间` `结束时间` `添加时间` | 排序                                   |
+| `封面`                           | 卡片封面                               |
 
 
 ---
@@ -553,9 +554,62 @@ XX:XX 结语
 >     imageFit: contain
 > ```
 
+> [!example]- bases-cards-tweak.css(可选,用于 Bases 自带卡片视图)
+> ```css
+> /* ============================================================
+>    Bases 卡片视图：字体 / 行距 / 标签值并排
+>    作用于所有 Bases 的卡片视图。改数值即可。
+>    ============================================================ */
+> 
+> .bases-cards-container {
+>   /* 字段文字大小（默认 var(--font-smaller)，偏小）。调大改这里 */
+>   --bases-cards-font-size: 14px;
+> 
+>   /* 每行高度 = 行间距（默认 24px）。想更紧凑就调小，如 20px */
+>   --bases-cards-line-height: 22px;
+> }
+> 
+> /* —— 标签 + 值 并排成一行（标题行除外）—— */
+> .bases-cards-container .bases-cards-property:not(.mod-title) {
+>   display: flex;
+>   flex-direction: row;
+>   align-items: baseline;
+>   gap: 6px;
+> }
+> 
+> /* 标签：不压缩，固定列宽让多行对齐（min-width 可调） */
+> .bases-cards-container .bases-cards-property:not(.mod-title) .bases-cards-label {
+>   flex: 0 0 auto;
+>   min-width: 5em;
+>   font-size: 0.85em;
+>   opacity: 0.65;
+> }
+> 
+> /* 值：占满剩余宽度 */
+> .bases-cards-container .bases-cards-property:not(.mod-title) .bases-cards-line {
+>   flex: 1;
+>   min-width: 0;
+> }
+> 
+> /* —— 视图切换下拉:突出「当前视图」——
+>    原生 .mod-active 只加粗到 500 几乎看不出;.is-selected 是键盘光标,
+>    打开时总落在第一项,于是看起来像「总高亮第一个」。
+>    这里让当前视图用强调色+左竖条;键盘光标默认不画底色,
+>    只在鼠标悬停或搜索框有字(在筛选)时才显示,避免同时亮两个。 */
+> .menu.bases-toolbar-views-menu .bases-toolbar-menu-item.is-selected:not(.mod-active) {
+>   background-color: transparent;
+> }
+> .menu.bases-toolbar-views-menu .bases-toolbar-menu-item:not(.mod-active):hover,
+> .menu.bases-toolbar-views-menu:has(input:not(:placeholder-shown)) .bases-toolbar-menu-item.is-selected:not(.mod-active) {
+>   background-color: var(--background-modifier-hover);
+> }
+> /* 当前视图:简约灰底,和原生悬停同色,不加强调色/竖条 */
+> .menu.bases-toolbar-views-menu .bases-toolbar-menu-item.mod-active {
+>   background-color: var(--background-modifier-hover);
+> }
+> ```
+
 ---
-
-
 
 ## 结语
 

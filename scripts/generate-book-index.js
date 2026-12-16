@@ -21,6 +21,7 @@ function getFileExtension(s) {
 import { sluggify, slugifyAssetPath } from "./slug-map-util.js"
 // 空壳页口径与 Quartz 构建同一份:hasNote=false 的书页不会生成,卡片要做成不可点
 import { excerptDesc, isReadStub, measureSubstance } from "../quartz/util/readStub.js"
+import { isScheduledFuture } from "../quartz/util/scheduled.js"
 
 function slugifyFilePathLikeQuartz(relativePathWithExt) {
   let fp = relativePathWithExt.replace(/^\/+|\/+$/g, "")
@@ -101,8 +102,8 @@ function extractBookData(filePath) {
     const content = fs.readFileSync(filePath, "utf-8")
     const { data: frontmatter } = matter(content)
 
-    // draft 页不进索引：Quartz 构建时会整页排除(RemoveDrafts)，索引若收录会指向 404
-    if (frontmatter.draft === true || frontmatter.draft === "true") {
+    // draft / 定时未发布页不进索引：Quartz 构建时会整页排除，索引若收录会指向 404
+    if (frontmatter.draft === true || frontmatter.draft === "true" || isScheduledFuture(frontmatter)) {
       return null
     }
 

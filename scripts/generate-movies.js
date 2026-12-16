@@ -17,6 +17,7 @@ const OUTPUT_FILE = path.join(__dirname, "../quartz/static/movie-index.json")
 import { sluggify as sluggifyPath, slugifyAssetPath } from "./slug-map-util.js"
 // 空壳页口径与 Quartz 构建同一份:hasNote=false 的影视页不会生成,卡片要做成不可点
 import { excerptDesc, isReadStub, measureSubstance } from "../quartz/util/readStub.js"
+import { isScheduledFuture } from "../quartz/util/scheduled.js"
 
 // ===== 处理图片路径 =====
 // http 外链原样交给 gallery.js 代理;本地路径(2.Read/...)必须在这里就
@@ -71,8 +72,8 @@ function parseMovieData(filePath) {
   const content = fs.readFileSync(filePath, "utf-8")
   const { data: frontmatter } = matter(content)
 
-  // draft 页不进索引：Quartz 构建时会整页排除(RemoveDrafts)，索引若收录会指向 404
-  if (frontmatter.draft === true || frontmatter.draft === "true") return null
+  // draft / 定时未发布页不进索引：Quartz 构建时会整页排除，索引若收录会指向 404
+  if (frontmatter.draft === true || frontmatter.draft === "true" || isScheduledFuture(frontmatter)) return null
 
   // tags 可能是字符串(Media DB 写成 mediaDB/tv/movie)也可能是数组,先归一成数组;
   // 嵌套 tag 按 / 拆段匹配,否则 mediaDB/tv/movie 命中不了 movie

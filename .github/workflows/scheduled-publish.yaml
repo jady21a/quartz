@@ -1,0 +1,53 @@
+name: Publish scheduled posts
+
+on:
+  schedule:
+    # Run at :15 and :45 of every hour (UTC) so scheduled posts (e.g. 20:45 +08:00 = 12:45 UTC)
+    # go live shortly after their publishAt timestamp.
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "scheduled-publish"
+  cancel-in-progress: false
+
+jobs:
+  check-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check for newly due scheduled posts
+        id: check
+        run: node scripts/check-scheduled.mjs
+
+      - name: Trigger rebuild when scheduled posts are due
+        if: steps.check.outputs.has_due == 'true'
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$CF_DEPLOY_HOOK_URL" ]; then
+            echo "Triggering Cloudflare Pages Deploy Hook..."
+            curl -fsS -X POST "$CF_DEPLOY_HOOK_URL"
+          else
+            echo "CF_DEPLOY_HOOK_URL not set; regenerating indexes and pushing to main..."
+            npm run generate-all
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add quartz/static/
+            git commit --allow-empty -m "chore: publish scheduled posts"
+            git push
+          fi

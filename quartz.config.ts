@@ -138,7 +138,7 @@ const config: QuartzConfig = {
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
     ],
-    filters: [Plugin.RemoveDrafts(), Plugin.RemoveReadStubs()],
+    filters: [Plugin.RemoveDrafts(), Plugin.RemoveScheduled(), Plugin.RemoveReadStubs()],
     emitters: [
       Plugin.AliasRedirects(),
       // URL 英文化前的旧中文 URL → 新英文 URL 重定向(页面级 + 文件夹级)

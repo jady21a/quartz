@@ -16,8 +16,9 @@ const VIDEO_DIR_NAME = "7.shared"
 const CONTENT_DIR = path.join(__dirname, "../content/" + VIDEO_DIR_NAME)
 const OUTPUT_FILE = path.join(__dirname, "../quartz/static/video-index.json")
 
-// 本地预览草稿的开关，与 quartz/plugins/filters/draft.ts 共用同一个变量
+// 本地预览草稿的开关，与 quartz/plugins/filters/draft.ts / scheduled.ts 共用同一个变量
 const KEEP_DRAFTS = process.env.QUARTZ_KEEP_DRAFTS === "1"
+import { isScheduledFuture } from "../quartz/util/scheduled.js"
 
 // ===== 递归读取所有 Markdown 文件 =====
 function getAllMarkdownFiles(dir, fileList = []) {
@@ -164,6 +165,7 @@ function parseVideoData(filePath) {
   // QUARTZ_KEEP_DRAFTS=1 是本地预览草稿的开关，必须和 RemoveDrafts 认同一个变量，
   // 否则「构建收录了页面但索引没有」会让播放器/画廊查不到数据
   if (!KEEP_DRAFTS && (frontmatter.draft === true || frontmatter.draft === "true")) return null
+  if (!KEEP_DRAFTS && isScheduledFuture(frontmatter)) return null
 
   const tags = frontmatter.tags || []
   const isVideo = tags.some(

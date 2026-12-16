@@ -66,6 +66,7 @@ function cleanDate(value) {
 
 // 与 Quartz 的 sluggify 保持一致(含中文段→英文映射),否则资源/页面链接会和真实 slug 对不上 → 404
 import { sluggify as sluggifyPath, slugifyAssetPath } from "./slug-map-util.js"
+import { isScheduledFuture } from "../quartz/util/scheduled.js"
 
 // 从正文里取第一张图片(支持 ![[x]] 和 ![](x))
 function firstBodyImage(body) {
@@ -104,8 +105,8 @@ function parseImageData(filePath) {
   const isImage = tags.some((t) => t && IMAGE_TAGS.includes(String(t).toLowerCase()))
   if (!isImage) return null
 
-  // draft 页不进索引：Quartz 构建时会整页排除(RemoveDrafts)，索引若收录会指向 404
-  if (fm.draft === true || fm.draft === "true") return null
+  // draft / 定时未发布页不进索引：Quartz 构建时会整页排除，索引若收录会指向 404
+  if (fm.draft === true || fm.draft === "true" || isScheduledFuture(fm)) return null
 
   const relToContent = path.relative(CONTENT_DIR, filePath).replace(/\\/g, "/")
   const relNoExt = relToContent.replace(/\.md$/, "")
