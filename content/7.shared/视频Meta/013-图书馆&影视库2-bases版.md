@@ -4,6 +4,7 @@ tags:
   - video
 videoid: dpp6JAzDSJA
 bilibiliid: BV1azC2z5EGy
+cover: https://i0.hdslb.com/bfs/archive/6b05346c3fffe1794fd620e4e09b411ae4607eaf.jpg
 defaultSource: bilibili
 date: 2026-12-17
 publishAt: "2026-12-17 20:45+08:00"
