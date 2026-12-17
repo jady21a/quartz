@@ -14,6 +14,11 @@ category: obsidian
   <lite-youtube videoid="VIDEO_ID" playlabel="视频标题"></lite-youtube>
 </div>
 
+> [!info] 展示方案已更新（2026-12）
+> 书架和影视库的**展示方案**已从 Dataview 迁移到 **Bases + Editable Cards**（解决书多卡顿、分状态展示和卡片直接编辑的问题），详见新版教程：[[7.shared/视频Meta/013-图书馆&影视库2-bases版|013-图书馆&影视库2-bases版]]。
+>
+
+
 ## 自建 Obsidian 个人图书馆和影视库，Douban 图片失效怎么办？
 本期内容：
 - Obsidian 图书馆 / 影视库搭建思路
@@ -30,7 +35,7 @@ category: obsidian
 02:01 本地图片路径修改
 
 相关代码: [[book-ch|douban书籍模板]]   [[book-en|book search书籍模板]]    [[movie-ch|douban电影模板]]    [[movie-en|media DB模板]]
-相关视频:  [[7.shared/视频Meta/005-写笔记=更新博客]]
+相关视频:  [[7.shared/视频Meta/005-写笔记=更新博客]]、[[7.shared/视频Meta/013-图书馆&影视库2-bases版|013-图书馆&影视库2-bases版]]
 
 
 ## content

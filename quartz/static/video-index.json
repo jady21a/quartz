@@ -367,6 +367,10 @@
     "thumbnail": "https://i0.hdslb.com/bfs/archive/182883e8cc12c04f762b574b836deac58279e7ed.jpg",
     "related_notes": [
       {
+        "target": "7.shared/视频Meta/013-图书馆&影视库2-bases版",
+        "label": "013-图书馆&影视库2-bases版"
+      },
+      {
         "target": "book-ch",
         "label": "douban书籍模板"
       },
@@ -385,6 +389,10 @@
       {
         "target": "7.shared/视频Meta/005-写笔记=更新博客",
         "label": "7.shared/视频Meta/005-写笔记=更新博客"
+      },
+      {
+        "target": "7.shared/视频Meta/013-图书馆&影视库2-bases版",
+        "label": "013-图书馆&影视库2-bases版"
       }
     ],
     "createTime": ""
