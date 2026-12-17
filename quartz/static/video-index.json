@@ -1,5 +1,85 @@
 [
   {
+    "title": "013-图书馆&影视库2-bases版",
+    "videoid": "dpp6JAzDSJA",
+    "bilibiliid": "BV1azC2z5EGy",
+    "sources": {
+      "youtube": "dpp6JAzDSJA",
+      "bilibili": "BV1azC2z5EGy"
+    },
+    "defaultSource": "bilibili",
+    "file": "/videos/video-notes/013-bases-library-and-media",
+    "hasEn": false,
+    "enTitle": "",
+    "enDescription": "",
+    "tags": [
+      "video"
+    ],
+    "date": "2026-12-17",
+    "description": "",
+    "category": "obsidian",
+    "thumbnail": "https://i.ytimg.com/vi/dpp6JAzDSJA/hqdefault.jpg",
+    "related_notes": [
+      {
+        "target": "#配置文件",
+        "label": "#配置文件"
+      },
+      {
+        "target": "7.shared/视频Meta/007-自建个人专属图书馆,douban图片链接失效怎么办",
+        "label": "图书馆 1(Dataview 版)"
+      },
+      {
+        "target": "7.shared/视频Meta/011-obsidian开箱即用模板库",
+        "label": "开箱即用模板库"
+      },
+      {
+        "target": "7.shared/视频Meta/007-自建个人专属图书馆,douban图片链接失效怎么办",
+        "label": "图书馆视频"
+      },
+      {
+        "target": "7.shared/视频Meta/011-obsidian开箱即用模板库",
+        "label": "011期"
+      },
+      {
+        "target": "#让 AI 搭建",
+        "label": "#让 AI 搭建"
+      },
+      {
+        "target": "#自己手动搭建",
+        "label": "#自己手动搭建"
+      },
+      {
+        "target": "#自己手动搭建",
+        "label": "#自己手动搭建"
+      },
+      {
+        "target": "#所需插件",
+        "label": "#所需插件"
+      },
+      {
+        "target": "#配置文件",
+        "label": "#配置文件"
+      },
+      {
+        "target": "#配置文件",
+        "label": "#配置文件"
+      },
+      {
+        "target": "#字段约定",
+        "label": "#字段约定"
+      },
+      {
+        "target": "#让 AI 搭建",
+        "label": "#让 AI 搭建"
+      },
+      {
+        "target": "#步骤",
+        "label": "#步骤"
+      }
+    ],
+    "createTime": ""
+  },
+  {
     "title": "012-关掉Mac升级弹窗和红色角标",
     "videoid": "jGJ1dnA4_Z0",
     "bilibiliid": "BV16mHe69E5Y",
