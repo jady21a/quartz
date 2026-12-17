@@ -134,6 +134,39 @@
   }
 }
 
+.callout.has-callout-copy pre > .clipboard-button {
+  display: none;
+}
+
+.callout-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.35rem 0 -0.35rem auto;
+  padding: 0.35rem;
+  color: var(--color);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--background-modifier-hover);
+    border-color: var(--border);
+    outline: none;
+  }
+}
+
 .callout-title {
   display: flex;
   align-items: flex-start;

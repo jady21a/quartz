@@ -560,6 +560,14 @@ article.service-page {
       color: #fff;
     }
 
+    .external-icon {
+      margin: 0 0 0 0.3em;
+
+      > path {
+        fill: currentColor;
+      }
+    }
+
     &:focus-visible {
       outline: 2px solid var(--secondary);
       outline-offset: 3px;
@@ -771,6 +779,164 @@ article.service-page {
       grid-template-columns: 1fr;
     }
   }
+
+  // 四卡片点击展开版(details.service-card)
+  .service-lead {
+    max-width: 43rem;
+    margin: 0 0 1.6rem;
+    line-height: 1.65;
+  }
+
+  .service-group-label {
+    margin: 1.5rem 0 0.75rem;
+    color: var(--gray);
+    font-family: var(--headerFont);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .service-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    max-width: 43rem;
+    gap: 1.1rem;
+    margin: 0 0 1.25rem;
+
+    @media all and (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+
+  details.service-card {
+    border: 1px solid var(--lightgray);
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--tertiary) 20%, transparent);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    > summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1.1rem 1.2rem;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        border-radius: 8px;
+        outline: 2px solid var(--secondary);
+        outline-offset: 2px;
+      }
+    }
+
+    &[open] {
+      border-color: color-mix(in srgb, var(--secondary) 45%, var(--lightgray));
+      background-color: color-mix(in srgb, var(--tertiary) 9%, var(--light));
+
+      .service-card-chevron {
+        transform: rotate(180deg);
+      }
+    }
+
+    @media (hover: hover) {
+      &:not([open]):hover {
+        border-color: var(--secondary);
+      }
+    }
+  }
+
+  .service-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .service-card-title {
+    color: var(--secondary);
+    font-family: var(--headerFont);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .service-card-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 0.4rem;
+  }
+
+  .service-card-badge {
+    padding: 0.12rem 0.52rem;
+    border: 1px solid color-mix(in srgb, var(--secondary) 22%, var(--lightgray));
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--light) 78%, transparent);
+    color: var(--dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  .service-card-chevron {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    color: var(--gray);
+    transition: transform 0.2s ease;
+  }
+
+  .service-card-desc {
+    margin: 0;
+    color: var(--darkgray);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.86;
+  }
+
+  .service-card-body {
+    padding: 0.95rem 1.2rem 1.15rem;
+    border-top: 1px solid color-mix(in srgb, var(--lightgray) 85%, transparent);
+    font-size: 0.87rem;
+    line-height: 1.62;
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    li {
+      margin: 0.35rem 0;
+    }
+
+    .service-actions {
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    a.service-button {
+      min-height: 2.15rem;
+      padding: 0.32rem 0.78rem;
+      font-size: 0.83rem;
+    }
+  }
+
+  .service-card-note {
+    margin: 0.6rem 0 0;
+    color: var(--gray);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -782,11 +948,11 @@ article.service-page {
 // 暗色模式专属覆盖:配色见 quartz.config.ts darkMode
 [saved-theme="dark"] {
   // 内链在暗底上不要底色块(表格里一密集就成碎补丁);正文里改成主色文字 + 细下划线
-  a.internal:not(.tag-link):not(.home-nav-item) {
+  a.internal:not(.tag-link):not(.home-nav-item):not(.service-button) {
     background-color: transparent;
   }
 
-  article a.internal:not(.home-nav-item):not(.tag-link) {
+  article a.internal:not(.home-nav-item):not(.tag-link):not(.service-button) {
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--secondary) 40%, transparent);
     text-underline-offset: 3px;
@@ -807,6 +973,37 @@ article.service-page {
         background-color: #3a3a3e;
         border-color: var(--tertiary);
       }
+    }
+  }
+
+  article.service-page {
+    a.service-button.primary {
+      color: var(--light);
+    }
+
+    details.service-card {
+      background-color: #3a3a3e;
+      border-color: #48484d;
+
+      &[open] {
+        background-color: #333337;
+        border-color: color-mix(in srgb, var(--secondary) 55%, #48484d);
+      }
+
+      @media (hover: hover) {
+        &:not([open]):hover {
+          border-color: var(--tertiary);
+        }
+      }
+    }
+
+    .service-card-badge {
+      background-color: #2b2b2d;
+      border-color: #48484d;
+    }
+
+    .service-card-body {
+      border-top-color: #48484d;
     }
   }
 
