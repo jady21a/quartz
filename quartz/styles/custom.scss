@@ -499,234 +499,409 @@ a.home-nav-item {
   }
 }
 
-// ── 服务页(content/1.Why Z/服务.md) ───────────────────────────
-// 简约展开式卡片：克制白底(暗色低饱和深灰) + 细描边 + 统一左列规格对齐，
-// 与首页阅读气质一致，无需点击展开即可一眼看全。
+// ── 服务页(content/1.Why Z/服务.md)：并排套餐卡片 ───────────────
+// 宽画布(收起右栏图谱/漫步笔记，把空间让给四列并排卡片) + 居中标题与胶囊分段切换 +
+// Subgrid 横向对齐(档位名、主标题、胶囊按钮、大字价格、权益起点、底注全部平齐)。
+body:has(article.service-page) {
+  .page > #quartz-body {
+    @media all and (min-width: 1200px) {
+      grid-template-columns: 320px minmax(0, 1fr);
+      grid-template-areas:
+        "grid-sidebar-left grid-header"
+        "grid-sidebar-left grid-center"
+        "grid-sidebar-left grid-footer";
+      padding-right: 2.5rem;
+    }
+
+    & .sidebar.right {
+      display: none;
+    }
+  }
+
+  .center .page-header {
+    .article-title {
+      margin: 0.45rem 0 0.55rem;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .content-meta {
+      display: none;
+    }
+  }
+}
+
 article.service-page {
   --svc-surface: #ffffff;
-  --svc-border: color-mix(in srgb, var(--dark) 10%, var(--light));
-  --svc-border-hover: color-mix(in srgb, var(--secondary) 32%, var(--light));
-  --svc-hairline: color-mix(in srgb, var(--dark) 6%, var(--light));
-  --svc-muted: color-mix(in srgb, var(--darkgray) 66%, var(--light));
-  --svc-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --svc-featured-surface: #f2f7fd;
+  --svc-accent: #1d5bbf;
+  --svc-accent-hover: #174a9c;
+  --svc-accent-soft: rgba(29, 91, 191, 0.11);
+  --svc-featured-border: rgba(29, 91, 191, 0.42);
+  --svc-border: rgba(24, 24, 27, 0.1);
+  --svc-border-strong: rgba(24, 24, 27, 0.16);
+  --svc-hairline: rgba(24, 24, 27, 0.07);
+  --svc-ink: #18181b;
+  --svc-body: #3f3f46;
+  --svc-muted: #71717a;
+  --svc-dark-btn: #18181b;
+  --svc-dark-btn-ink: #ffffff;
+  --svc-dark-btn-hover: #2d2d33;
+  --svc-track: #ececeb;
+  --svc-thumb: #ffffff;
+  --svc-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --svc-featured-shadow: 0 6px 22px rgba(29, 91, 191, 0.08);
 
-  color: var(--darkgray);
+  color: var(--svc-body);
   white-space: normal;
 
   p,
   li,
-  dt,
-  dd,
+  ul,
   div,
-  section {
+  section,
+  span,
+  label,
+  h2,
+  a {
     white-space: normal;
   }
 
-  .service-lead {
-    margin: 0 0 1.75rem;
-    color: var(--darkgray);
-    font-size: 0.95rem;
-    line-height: 1.7;
+  .svc-shell {
+    position: relative;
+    margin: 0 auto;
   }
 
-  .service-group-label {
+  .svc-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // 顶部分段胶囊切换(找我帮忙 / 赞助与合作)
+  .svc-top {
     display: flex;
+    justify-content: center;
+    margin: 0.25rem 0 1.85rem;
+  }
+
+  .svc-tabs {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem;
+    padding: 0.24rem;
+    border-radius: 999px;
+    background-color: var(--svc-track);
+    border: 1px solid var(--svc-hairline);
+  }
+
+  .svc-tab-label {
+    display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    margin: 2rem 0 0.85rem;
+    justify-content: center;
+    min-width: 6.2rem;
+    padding: 0.36rem 1.05rem;
+    border-radius: 999px;
     color: var(--svc-muted);
     font-family: var(--headerFont);
-    font-size: 0.78rem;
+    font-size: 0.83rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    line-height: 1.3;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
 
-    &::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background-color: var(--svc-border);
+  #svc-tab-help:checked ~ .svc-top label[for="svc-tab-help"],
+  #svc-tab-support:checked ~ .svc-top label[for="svc-tab-support"] {
+    background-color: var(--svc-thumb);
+    color: var(--svc-ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  #svc-tab-help:focus-visible ~ .svc-top label[for="svc-tab-help"],
+  #svc-tab-support:focus-visible ~ .svc-top label[for="svc-tab-support"] {
+    outline: 2px solid var(--svc-accent);
+    outline-offset: 2px;
+  }
+
+  .svc-panel {
+    display: none;
+  }
+
+  #svc-tab-help:checked ~ .svc-panel.is-help {
+    display: block;
+  }
+
+  #svc-tab-support:checked ~ .svc-panel.is-support {
+    display: block;
+  }
+
+  // 直接跳锚点(#bundle / #sponsor / #collab)时自动切到「赞助与合作」面板
+  .svc-shell:has(#bundle:target, #sponsor:target, #collab:target) {
+    .svc-panel.is-help {
+      display: none;
     }
 
-    &:first-of-type {
-      margin-top: 0;
+    .svc-panel.is-support {
+      display: block;
+    }
+
+    .svc-top label[for="svc-tab-help"] {
+      background-color: transparent;
+      color: var(--svc-muted);
+      box-shadow: none;
+    }
+
+    .svc-top label[for="svc-tab-support"] {
+      background-color: var(--svc-thumb);
+      color: var(--svc-ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
   }
 
-  .service-card-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.95rem;
-    margin: 0;
+  // 并排套餐栅格
+  .svc-grid {
+    display: grid;
+    column-gap: 0.9rem;
+    row-gap: 1rem;
+    align-items: stretch;
+
+    &.is-four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    &.is-three {
+      max-width: 55rem;
+      margin: 0 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
   }
 
-  .service-card {
+  // 单张卡片：桌面与平板用 subgrid 让四列的按钮线、价格线、列表线严格平齐
+  .svc-card {
+    position: relative;
     scroll-margin-top: 2rem;
-    padding: 1.3rem 1.45rem 1.25rem;
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 1.4rem 1.25rem 1.25rem;
     border: 1px solid var(--svc-border);
-    border-radius: 10px;
+    border-radius: 16px;
     background-color: var(--svc-surface);
     box-shadow: var(--svc-shadow);
-    transition: border-color 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
 
-    a:not(.service-button) {
+    &.is-featured {
+      border-color: var(--svc-featured-border);
+      background-color: var(--svc-featured-surface);
+      box-shadow: var(--svc-featured-shadow);
+
+      .svc-icon {
+        color: var(--svc-accent);
+      }
+    }
+
+    a:not(.svc-cta) {
       padding: 0;
       border-radius: 0;
       background-color: transparent;
-      font-weight: 500;
+      color: inherit;
+      font-weight: 600;
       text-decoration: underline;
-      text-decoration-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+      text-decoration-color: color-mix(in srgb, var(--svc-ink) 30%, transparent);
       text-underline-offset: 3px;
       text-decoration-thickness: 1px;
 
       &:hover {
-        text-decoration-color: var(--secondary);
-      }
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        border-color: var(--svc-border-hover);
+        color: var(--svc-accent);
+        text-decoration-color: var(--svc-accent);
       }
     }
   }
 
-  .service-card-head {
+  // 第 1 行：档位名 + 右上角徽标 / 迷你切换器
+  .svc-tier-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.45rem 1rem;
+    gap: 0.45rem;
+    min-height: 1.65rem;
+    margin-bottom: 0.55rem;
   }
 
-  .service-card-title {
-    color: var(--dark);
+  .svc-tier-name {
+    color: var(--svc-ink);
     font-family: var(--headerFont);
-    font-size: 1.08rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
   }
 
-  .service-card-tag {
-    color: var(--svc-muted);
-    font-size: 0.8rem;
-    font-weight: 500;
-    line-height: 1.4;
+  .svc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.58rem;
+    border-radius: 999px;
+    background-color: var(--svc-accent-soft);
+    color: var(--svc-accent);
+    font-family: var(--headerFont);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.35;
     white-space: nowrap;
 
-    &.is-price {
-      padding: 0.14rem 0.62rem;
-      border-radius: 999px;
-      background-color: color-mix(in srgb, var(--secondary) 8%, transparent);
-      color: var(--secondary);
-      font-family: var(--headerFont);
-      font-size: 0.82rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-  }
-
-  .service-card-desc {
-    margin: 0.3rem 0 0;
-    color: var(--svc-muted);
-    font-size: 0.87rem;
-    line-height: 1.55;
-  }
-
-  .service-spec {
-    display: flex;
-    flex-direction: column;
-    gap: 0.52rem;
-    margin: 0.85rem 0 0;
-    padding: 0.85rem 0 0;
-    border-top: 1px solid var(--svc-hairline);
-
-    &.is-tiers {
-      gap: 0.42rem;
-
-      dt {
-        color: var(--secondary);
-        font-family: var(--codeFont);
-        font-size: 0.82rem;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-      }
-    }
-  }
-
-  .service-spec-row {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0.75rem;
-    font-size: 0.875rem;
-    line-height: 1.65;
-
-    dt {
-      margin: 0;
+    &.is-neutral {
+      background-color: var(--svc-track);
       color: var(--svc-muted);
-      font-size: 0.81rem;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    dd {
-      margin: 0;
-      color: var(--darkgray);
     }
   }
 
-  .service-tier-name {
-    color: var(--dark);
-    font-weight: 600;
-  }
-
-  .service-tier-sep {
-    margin: 0 0.42rem;
-    color: var(--svc-muted);
-  }
-
-  .service-card-foot {
-    margin-top: 1.05rem;
-  }
-
-  .service-actions {
-    display: flex;
-    flex-wrap: wrap;
+  // 右上角紧凑胶囊切换器(如 单项/联动、5/20/50/100+)
+  .svc-mini-switch {
+    display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    margin: 0;
+    gap: 0.12rem;
+    padding: 0.14rem;
+    border-radius: 999px;
+    background-color: var(--svc-track);
+
+    label {
+      padding: 0.14rem 0.46rem;
+      border-radius: 999px;
+      color: var(--svc-muted);
+      font-family: var(--headerFont);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+      transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+    }
   }
 
-  a.service-button {
+  #svc-build-single:checked ~ .svc-tier-bar label[for="svc-build-single"],
+  #svc-build-combo:checked ~ .svc-tier-bar label[for="svc-build-combo"],
+  #svc-tip-5:checked ~ .svc-tier-bar label[for="svc-tip-5"],
+  #svc-tip-20:checked ~ .svc-tier-bar label[for="svc-tip-20"],
+  #svc-tip-50:checked ~ .svc-tier-bar label[for="svc-tip-50"],
+  #svc-tip-100:checked ~ .svc-tier-bar label[for="svc-tip-100"] {
+    background-color: var(--svc-thumb);
+    color: var(--svc-ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  // 第 2 行：大标题 + 一句话说明
+  .svc-heading {
+    margin-bottom: 1.05rem;
+  }
+
+  .svc-headline {
+    margin: 0;
+    color: var(--svc-ink);
+    font-family: var(--headerFont);
+    font-size: 1.26rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+  }
+
+  .svc-sub {
+    margin: 0.38rem 0 0;
+    color: var(--svc-muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  // 第 3 行：通栏圆角胶囊按钮
+  .svc-cta,
+  a.svc-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.05rem;
+    width: 100%;
+    height: 2.45rem;
     box-sizing: border-box;
-    padding: 0.32rem 0.85rem;
-    border: 1px solid var(--svc-border);
-    border-radius: 6px;
-    background: transparent;
-    color: var(--dark);
-    font-size: 0.82rem;
+    margin: 0 0 1.15rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: var(--headerFont);
+    font-size: 0.84rem;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
     transition:
       background-color 0.18s ease,
       border-color 0.18s ease,
-      color 0.18s ease;
+      color 0.18s ease,
+      opacity 0.18s ease;
 
-    &.primary {
-      border-color: var(--secondary);
-      background: var(--secondary);
-      color: #fff;
+    &.is-ghost {
+      border-color: var(--svc-border-strong);
+      background-color: transparent;
+      color: var(--svc-ink);
+
+      @media (hover: hover) {
+        &:hover:not(.is-disabled) {
+          border-color: var(--svc-ink);
+          background-color: rgba(24, 24, 27, 0.03);
+        }
+      }
+    }
+
+    &.is-dark {
+      border-color: var(--svc-dark-btn);
+      background-color: var(--svc-dark-btn);
+      color: var(--svc-dark-btn-ink);
+
+      @media (hover: hover) {
+        &:hover:not(.is-disabled) {
+          border-color: var(--svc-dark-btn-hover);
+          background-color: var(--svc-dark-btn-hover);
+          color: var(--svc-dark-btn-ink);
+        }
+      }
+    }
+
+    &.is-accent {
+      border-color: var(--svc-accent);
+      background-color: var(--svc-accent);
+      color: #ffffff;
+
+      @media (hover: hover) {
+        &:hover:not(.is-disabled) {
+          border-color: var(--svc-accent-hover);
+          background-color: var(--svc-accent-hover);
+          color: #ffffff;
+        }
+      }
+    }
+
+    &.is-disabled {
+      opacity: 0.72;
+      cursor: default;
     }
 
     .external-icon {
-      margin: 0 0 0 0.3em;
+      margin: 0 0 0 0.32em;
 
       > path {
         fill: currentColor;
@@ -734,67 +909,286 @@ article.service-page {
     }
 
     &:focus-visible {
-      outline: 2px solid var(--secondary);
+      outline: 2px solid var(--svc-accent);
       outline-offset: 2px;
+    }
+  }
+
+  // 第 4 行：价格大字
+  .svc-price {
+    display: flex;
+    align-items: baseline;
+    min-height: 2.1rem;
+    gap: 0.3rem;
+    margin: 0 0 1.05rem;
+  }
+
+  .svc-price-opt {
+    display: none;
+    align-items: baseline;
+    gap: 0.3rem;
+  }
+
+  #svc-build-single:checked ~ .svc-price .is-single,
+  #svc-build-combo:checked ~ .svc-price .is-combo,
+  #svc-tip-5:checked ~ .svc-price .is-tip-5,
+  #svc-tip-20:checked ~ .svc-price .is-tip-20,
+  #svc-tip-50:checked ~ .svc-price .is-tip-50,
+  #svc-tip-100:checked ~ .svc-price .is-tip-100 {
+    display: inline-flex;
+  }
+
+  .svc-price-main {
+    display: inline-flex;
+    align-items: flex-start;
+    color: var(--svc-ink);
+    font-family: var(--headerFont);
+    line-height: 1;
+  }
+
+  .svc-currency {
+    margin-right: 0.08rem;
+    margin-top: 0.14rem;
+    font-size: 0.96rem;
+    font-weight: 700;
+  }
+
+  .svc-amount {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+
+    &.is-word {
+      font-size: 1.42rem;
+      letter-spacing: -0.01em;
+      line-height: 1.32;
+    }
+  }
+
+  .svc-unit {
+    color: var(--svc-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  // 第 5 行：线条图标 + 权益清单
+  .svc-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0 0 1.35rem;
+    padding: 0;
+
+    li {
+      display: grid;
+      grid-template-columns: 1rem minmax(0, 1fr);
+      align-items: start;
+      gap: 0.58rem;
+      margin: 0;
+      padding: 0;
+      color: var(--svc-body);
+      font-size: 0.825rem;
+      line-height: 1.5;
+    }
+
+    &.is-tips {
+      gap: 0.45rem;
+
+      li {
+        grid-template-columns: 2.7rem minmax(0, 1fr);
+        gap: 0.45rem;
+        padding: 0.3rem 0.45rem;
+        margin: 0 -0.45rem;
+        border-radius: 8px;
+        transition: background-color 0.15s ease;
+      }
+    }
+  }
+
+  .svc-tip-tag {
+    color: var(--svc-accent);
+    font-family: var(--codeFont);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #svc-tip-5:checked ~ .svc-features .tip-row-5,
+  #svc-tip-20:checked ~ .svc-features .tip-row-20,
+  #svc-tip-50:checked ~ .svc-features .tip-row-50,
+  #svc-tip-100:checked ~ .svc-features .tip-row-100 {
+    background-color: var(--svc-accent-soft);
+    color: var(--svc-ink);
+  }
+
+  .svc-icon {
+    width: 0.98rem;
+    height: 0.98rem;
+    margin-top: 0.15rem;
+    color: var(--svc-muted);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  // 第 6 行：卡片底部灰字说明(由 subgrid 自动压齐到底部)
+  .svc-foot {
+    align-self: end;
+    width: 100%;
+    margin: 0;
+    padding-top: 0.4rem;
+    color: var(--svc-muted);
+    font-size: 0.735rem;
+    line-height: 1.55;
+  }
+
+  // 四卡下方的预约通道横条
+  .svc-intake {
+    scroll-margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    margin-top: 1.15rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--svc-border);
+    border-radius: 14px;
+    background-color: var(--svc-surface);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:target {
+      border-color: var(--svc-featured-border);
+      box-shadow: 0 0 0 3px var(--svc-accent-soft);
+    }
+  }
+
+  .svc-intake-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .svc-intake-title {
+    color: var(--svc-ink);
+    font-family: var(--headerFont);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .svc-intake-items {
+    color: var(--svc-muted);
+    font-size: 0.79rem;
+    line-height: 1.5;
+  }
+
+  .svc-intake-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.65rem;
+  }
+
+  a.svc-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.1rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--svc-border-strong);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--svc-ink);
+    font-family: var(--headerFont);
+    font-size: 0.79rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+
+    &.is-primary {
+      border-color: var(--svc-dark-btn);
+      background-color: var(--svc-dark-btn);
+      color: var(--svc-dark-btn-ink);
+    }
+
+    .external-icon {
+      margin: 0 0 0 0.28em;
+
+      > path {
+        fill: currentColor;
+      }
     }
 
     @media (hover: hover) {
       &:hover {
-        border-color: var(--secondary);
-        background: color-mix(in srgb, var(--secondary) 5%, transparent);
-        color: var(--secondary);
+        border-color: var(--svc-ink);
       }
 
-      &.primary:hover {
-        border-color: color-mix(in srgb, var(--secondary) 84%, var(--dark));
-        background: color-mix(in srgb, var(--secondary) 84%, var(--dark));
-        color: #fff;
+      &.is-primary:hover {
+        border-color: var(--svc-dark-btn-hover);
+        background-color: var(--svc-dark-btn-hover);
+        color: var(--svc-dark-btn-ink);
       }
     }
   }
 
-  .service-card-note {
-    margin: 0.65rem 0 0;
+  .svc-intake-mail {
     color: var(--svc-muted);
-    font-size: 0.79rem;
-    line-height: 1.55;
+    font-size: 0.78rem;
+  }
 
-    &:first-child {
-      margin-top: 0;
+  // 中屏(两列)与小屏(单列)自适应
+  @media all and (max-width: 1120px) {
+    .svc-grid.is-four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .svc-grid.is-three {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media all and (max-width: 560px) {
-    .service-card {
-      padding: 1.1rem 1.15rem;
-    }
-
-    .service-spec:not(.is-tiers) .service-spec-row {
+  @media all and (max-width: 620px) {
+    .svc-grid.is-four,
+    .svc-grid.is-three {
       grid-template-columns: 1fr;
-      gap: 0.12rem;
     }
 
-    .service-spec.is-tiers .service-spec-row {
-      grid-template-columns: 3.6rem minmax(0, 1fr);
-      gap: 0.6rem;
-    }
-  }
-
-  @media all and (max-width: 420px) {
-    .service-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .svc-card {
+      display: flex;
+      flex-direction: column;
+      grid-row: auto;
+      padding: 1.25rem 1.15rem;
     }
 
-    a.service-button {
-      width: 100%;
+    .svc-foot {
+      align-self: stretch;
+      margin-top: auto;
+    }
+
+    .svc-intake {
+      padding: 0.95rem 1.05rem;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  article.service-page .service-card,
-  article.service-page a.service-button {
+  article.service-page .svc-card,
+  article.service-page .svc-cta,
+  article.service-page .svc-tab-label,
+  article.service-page a.svc-action-btn {
     transition: none;
   }
 }
@@ -802,11 +1196,16 @@ article.service-page {
 // 暗色模式专属覆盖:配色见 quartz.config.ts darkMode
 [saved-theme="dark"] {
   // 内链在暗底上不要底色块(表格里一密集就成碎补丁);正文里改成主色文字 + 细下划线
-  a.internal:not(.tag-link):not(.home-nav-item):not(.service-button) {
+  a.internal:not(.tag-link):not(.home-nav-item):not(.service-button):not(.svc-cta):not(
+      .svc-action-btn
+    ) {
     background-color: transparent;
   }
 
-  article a.internal:not(.home-nav-item):not(.tag-link):not(.service-button) {
+  article
+    a.internal:not(.home-nav-item):not(.tag-link):not(.service-button):not(.svc-cta):not(
+      .svc-action-btn
+    ) {
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--secondary) 40%, transparent);
     text-underline-offset: 3px;
@@ -831,25 +1230,37 @@ article.service-page {
   }
 
   article.service-page {
-    --svc-surface: #323235;
-    --svc-border: #414146;
-    --svc-border-hover: #58585f;
-    --svc-hairline: #3c3c41;
-    --svc-muted: #949499;
+    --svc-surface: #333337;
+    --svc-featured-surface: #2f3640;
+    --svc-accent: #7da8d6;
+    --svc-accent-hover: #93b9e2;
+    --svc-accent-soft: rgba(125, 168, 214, 0.16);
+    --svc-featured-border: rgba(125, 168, 214, 0.45);
+    --svc-border: rgba(255, 255, 255, 0.09);
+    --svc-border-strong: rgba(255, 255, 255, 0.18);
+    --svc-hairline: rgba(255, 255, 255, 0.07);
+    --svc-ink: #e4e4e7;
+    --svc-body: #c4c4c9;
+    --svc-muted: #96969d;
+    --svc-dark-btn: #e4e4e7;
+    --svc-dark-btn-ink: #1e1e22;
+    --svc-dark-btn-hover: #ffffff;
+    --svc-track: #232326;
+    --svc-thumb: #3c3c42;
     --svc-shadow: none;
+    --svc-featured-shadow: none;
 
-    .service-card-tag.is-price {
-      background-color: color-mix(in srgb, var(--secondary) 14%, transparent);
-    }
-
-    a.service-button.primary {
-      color: var(--light);
+    .svc-cta.is-accent,
+    a.svc-cta.is-accent {
+      border-color: #436f9e;
+      background-color: #436f9e;
+      color: #f4f7fb;
 
       @media (hover: hover) {
-        &:hover {
-          border-color: var(--tertiary);
-          background: var(--tertiary);
-          color: var(--light);
+        &:hover:not(.is-disabled) {
+          border-color: #4f7fb2;
+          background-color: #4f7fb2;
+          color: #ffffff;
         }
       }
     }
