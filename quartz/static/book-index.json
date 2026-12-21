@@ -29,6 +29,35 @@
     ]
   },
   {
+    "file": "/read/add-book/books/Four-Thousand-Weeks",
+    "hasNote": false,
+    "desc": "AN INSTANT NEW YORK TIMES BESTSELLER \"Provocative and appealing . . . well worth your extremely limited time.\" —Barbara Spindel, The Wall Street Journal The average human lifespan is absurdly, insultingly brief.",
+    "title": "Four Thousand Weeks",
+    "封面": "/read/add-book/covers/Four-Thousand-Weeks-—-Oliver-Burkeman.jpg",
+    "originalTitle": "Four Thousand Weeks",
+    "author": "Oliver Burkeman",
+    "scoreStar": "",
+    "score": "",
+    "publishDate": "2021-08-10",
+    "myRate": "",
+    "阅读状态": [
+      "未开始"
+    ],
+    "阅读方式": "",
+    "totalPage": "140",
+    "currentPage": "",
+    "添加时间": "2026-12-22",
+    "开始时间": "",
+    "开始阅读": "",
+    "听读": "先听后看",
+    "实际听读": "",
+    "进度": "",
+    "结束阅读": "",
+    "tags": [
+      "book"
+    ]
+  },
+  {
     "file": "/read/add-book/books/How-to-Read-a-Book",
     "hasNote": true,
     "desc": "",
@@ -406,6 +435,35 @@
     ]
   },
   {
+    "file": "/read/add-book/books/禅与摩托车维修艺术",
+    "hasNote": false,
+    "desc": "在《柏拉图对话集》中，斐德洛是一个爱好哲学的普通雅典青年。而在本书中，斐德洛重返人间。他曾经是学哲学的学生，同时也是教修辞学的教师，但是由于哲学理念与文化的世界观冲突，他终于因精神崩溃而住院。",
+    "title": "禅与摩托车维修艺术",
+    "封面": "/read/add-book/covers/禅与摩托车维修艺术-—-美-罗伯特·M.波西格.jpg",
+    "originalTitle": "Zen and the Art of Motorcycle Maintenance",
+    "author": "[美] 罗伯特·M.波西格",
+    "scoreStar": "",
+    "score": "8.3",
+    "publishDate": "2018",
+    "myRate": "",
+    "阅读状态": [
+      "未开始"
+    ],
+    "阅读方式": "",
+    "totalPage": "494",
+    "currentPage": "",
+    "添加时间": "2026-12-22",
+    "开始时间": "",
+    "开始阅读": "",
+    "听读": "先看后听",
+    "实际听读": "",
+    "进度": "",
+    "结束阅读": "",
+    "tags": [
+      "book"
+    ]
+  },
+  {
     "file": "/read/add-book/books/self-compassion",
     "hasNote": false,
     "desc": "本书通过自我关怀,静观,共通人性的讲解与练习,帮大家找到与自己和解的办法.学会自我关怀,也就掌握了反转生活的力量.",
@@ -457,7 +515,7 @@
     "开始阅读": "2026-12-21",
     "听读": "先听后看",
     "实际听读": "只看",
-    "进度": "15%",
+    "进度": "10%",
     "结束阅读": "",
     "tags": [
       "book"
