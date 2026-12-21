@@ -60,6 +60,8 @@ const config: QuartzConfig = {
       "private",
       "templates",
       ".obsidian",
+      "**/.trash",
+      "**/.trash/**",
       "3.Template/content-template",
       "3.Template/content-template/**",
     ],

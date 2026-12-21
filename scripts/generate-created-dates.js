@@ -77,7 +77,10 @@ for (const line of raw.split("\n")) {
   }
 }
 
-const map = created
+// Git history can still contain discarded notes before the cleanup commit lands.
+const map = Object.fromEntries(
+  Object.entries(created).filter(([file]) => !file.split("/").includes(".trash")),
+)
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(map))
