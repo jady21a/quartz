@@ -503,7 +503,8 @@ a.home-nav-item {
 // 宽画布(收起右栏图谱/漫步笔记，把空间让给四列并排卡片) + 居中标题与胶囊分段切换 +
 // Subgrid 横向对齐(档位名、主标题、胶囊按钮、大字价格、权益起点、底注全部平齐)。
 body:has(article.service-page) {
-  .page > #quartz-body {
+  // The work-with-me draft retains the standard right sidebar.
+  &:not(:has(article.whyz-work)) .page > #quartz-body {
     @media all and (min-width: 1200px) {
       grid-template-columns: 320px minmax(0, 1fr);
       grid-template-areas:
@@ -528,6 +529,21 @@ body:has(article.service-page) {
 
     .content-meta {
       display: none;
+    }
+  }
+}
+
+
+// Keep both sidebar modules below the article on phones without horizontal scrolling.
+@media all and (max-width: 800px) {
+  body:has(article.whyz-work) .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr);
+    .center { min-width: 0; }
+    .sidebar.right {
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+      & > * { box-sizing: border-box; min-width: 0; max-height: none; width: 100%; }
     }
   }
 }

@@ -10,6 +10,8 @@
 // 触发);真正切到别的页 / 再切回来都会各记一次,符合 PV 语义。Worker 挂了则静默不显示。
 ;(function () {
   "use strict"
+  // Never report local draft or private-preview paths to the counter.
+  if (window.location.hostname !== "jz21.eu.org") return
   var ENDPOINT = "https://count.jz21.eu.org"
   var SHOW_TO_VISITORS = false
   var lastPath = null

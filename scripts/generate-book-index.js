@@ -51,6 +51,7 @@ function getAllMarkdownFiles(dir, fileList = []) {
 
     files.forEach((file) => {
       const filePath = path.join(dir, file)
+      if (file === "private") return
       const stat = fs.statSync(filePath)
 
       if (stat.isDirectory()) {
