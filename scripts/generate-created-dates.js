@@ -18,6 +18,17 @@ import { fileURLToPath } from "url"
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(__dirname, "..", "quartz", "static", "created-dates.json")
 
+// A publish export can remove files before Git records the deletion. Never
+// emit historical paths that are absent from the current public content tree.
+const CONTENT = path.join(__dirname, "..", "content")
+function currentPublicPaths(map) {
+  return Object.fromEntries(Object.entries(map).filter(([file]) => {
+    if (file.split("/").includes(".trash")) return false
+    const full = path.resolve(CONTENT, file)
+    return full.startsWith(CONTENT + path.sep) && fs.existsSync(full) && fs.statSync(full).isFile()
+  }))
+}
+
 function isShallow() {
   try {
     return (
@@ -31,7 +42,9 @@ function isShallow() {
 // On a shallow clone (e.g. Cloudflare Pages build) we can't reconstruct real
 // creation dates — keep the committed manifest instead of clobbering it.
 if (isShallow() && fs.existsSync(OUT)) {
-  console.log("[created-dates] shallow clone detected; keeping committed manifest")
+  const kept = currentPublicPaths(JSON.parse(fs.readFileSync(OUT, "utf8")))
+  fs.writeFileSync(OUT, JSON.stringify(kept))
+  console.log("[created-dates] shallow clone detected; retaining dates for current files only")
   process.exit(0)
 }
 
@@ -78,9 +91,7 @@ for (const line of raw.split("\n")) {
 }
 
 // Git history can still contain discarded notes before the cleanup commit lands.
-const map = Object.fromEntries(
-  Object.entries(created).filter(([file]) => !file.split("/").includes(".trash")),
-)
+const map = currentPublicPaths(created)
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(map))

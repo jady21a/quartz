@@ -12,6 +12,8 @@ formulas:
   最近动静: if(结束阅读, date(结束阅读), if(开始阅读, date(开始阅读), if(添加时间, date(添加时间), file.ctime)))
   分组: if(阅读状态.contains("正在阅读") && !阅读状态.contains("已读完"), "1|在读", if(if(阅读方式, list(阅读方式).contains("概览"), false), "5|概览", if(阅读状态.contains("已读完"), "2|已读", if(阅读状态.contains("未读完"), "4|未读完", "3|待读"))))
 properties:
+  note.private:
+    displayName: Private
   file.name:
     displayName: 书名
   note.originalTitle:
@@ -142,3 +144,13 @@ views:
         direction: DESC
     summaries:
       file.name: Filled
+  - type: table
+    name: Blog Visibility
+    order:
+      - file.name
+      - author
+      - private
+      - 添加时间
+    sort:
+      - property: 添加时间
+        direction: DESC

@@ -8,7 +8,7 @@ formulas:
   豆瓣: if(score, number(score), "")
   我的: if(myRating, number(myRating), "")
   口味差: if(myRating && score, (number(myRating) - number(score)).round(1), "")
-  年份: if(datePublished, date(datePublished).year, "")
+  年份: if(datePublished, date(datePublished).year, if(movieYear, movieYear, ""))
   年代: if(datePublished, ((date(datePublished).year / 10).floor() * 10).toString() + "s", "")
   题材: if(genre, list(genre).slice(0, 3).join(" · "), "")
   导演: if(director, list(director).slice(0, 2).join(" / "), "")

@@ -20,6 +20,10 @@ Each episode in the video collection covered one piece of the system. This page 
 
 Improvements added after the videos came out, newest first. "Related" lists the episodes each one touches; those episode pages show it automatically at the bottom.
 
+- **2026-12-22 · Content input · New**: look up a film in Book Entry and add it straight to your watchlist. Related: [[en/7.shared/视频Meta/007-自建个人专属图书馆,douban图片链接失效怎么办|episode 007]], [[7.shared/视频Meta/013-图书馆&影视库2-bases版|episode 013 (Chinese)]]
+
+  Run `Book Entry: Add Movie` from the command palette. Use the year to tell films with the same title apart. If the film is already in your library, Book Entry opens the existing note.
+
 - **2026-12-12 · Project progress · Improved**: inserting a try entry now opens a single form and stores each entry as a native text list, so you no longer switch to Source mode or trigger the unknown-property warning. Related: [[en/7.shared/视频Meta/008-项目管理|episode 008]]
 
   Running the template opens one form with completion, mood, and notes; press Enter to move to the next field or save on the last one (Shift+Enter for a newline), Up/Down arrows to switch, and Esc to cancel. Entries are saved as `date | completion | mood | note` strings, staying compatible with old notes and auto-upgrading old task table code. See [[try|try template]] and [[task - template|task-template]].
