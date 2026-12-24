@@ -18,17 +18,22 @@ const entries = new Map()
 let child, watcher, timer, stopped = false, restarting = false
 const ignored = new Set([".git", ".obsidian", ".trash", ".DS_Store", "node_modules", "private"])
 
-// Refuse collisions rather than silently overlaying unrelated public notes.
-function inventory(root, relative = "", result = new Map()) {
+// Identical public/private copies may share a local preview route.
+// A different file (including case-only collisions) must still fail closed.
+function inventory(root, relative = "", result = new Map(), identicalOverlay = false) {
   if (!fs.existsSync(root)) return result
   for (const item of fs.readdirSync(root, { withFileTypes: true })) {
     if (ignored.has(item.name)) continue
     const rel = path.join(relative, item.name), full = path.join(root, item.name)
     if (item.isSymbolicLink()) throw Error("Symbolic links are not allowed in the private preview")
-    if (item.isDirectory()) inventory(full, rel, result)
+    if (item.isDirectory()) inventory(full, rel, result, identicalOverlay)
     else if (item.isFile()) {
       const key = rel.normalize("NFC").toLowerCase()
-      if (result.has(key)) throw Error("Public/private preview filename collision; resolve it before previewing")
+      if (result.has(key)) {
+        const existing = result.get(key)
+        if (identicalOverlay && existing.rel === rel && fs.readFileSync(existing.full).equals(fs.readFileSync(full))) continue
+        throw Error("Public/private preview filename collision; resolve it before previewing")
+      }
       const st = fs.statSync(full)
       result.set(key, { rel, full, sig: full + ":" + st.size + ":" + st.mtimeMs })
     }
@@ -38,7 +43,7 @@ function inventory(root, relative = "", result = new Map()) {
 function sync() {
   let removed = false
   const next = inventory(source)
-  inventory(path.join(source, "private"), "", next)
+  inventory(path.join(source, "private"), "", next, true)
   for (const [key,item] of entries) {
     if (!next.has(key) || next.get(key).rel !== item.rel) {
       fs.rmSync(path.join(stage, item.rel), { force: true })
