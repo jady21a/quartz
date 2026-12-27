@@ -1435,7 +1435,7 @@ const QUEUE_LABELS = new Set(['未读回复','待回评论','待回 issue'])
 // 是几乎不动的累计数,同样 22px 粗体只是在稀释真正要看的东西 —— B站一张卡九个
 // 大数字,眼睛落哪儿全凭运气,手机上更是挤成三行。
 const PRIMARY_LABELS = new Set([
-  '粉丝','订阅','播放','获赞与收藏','关注者','Star','累计克隆(归档)', // 涨没涨、有没有人看
+  '粉丝','订阅','播放','近30日观看','获赞与收藏','关注者','Star','累计克隆(归档)', // 涨没涨、有没有人看
   '点赞','收藏','视频',                              // 凑够四个:内容反馈 / 产出量
 ])
 // 主区里再钉一次「谁排第一」。major 的名次本来完全跟取数侧的插入顺序走,而那边
@@ -1484,6 +1484,29 @@ function platCard(p, fetchedAt, now, downloads){
   // 得凑齐才看得出全貌,少一条就得在两个区之间来回对。同一个数字放两处不会看串,
   // 两个不同的数字才会 —— 所以标签写死 slug,和「Release 下载」区分开。
   const rows=(p.totals||[]).slice();
+  const today=(p.today||[]).slice();
+  if(p.key==='xiaohongshu'){
+    const v=(p.series||[]).find(function(s){return s.label==='每日观看'});
+    const points=v&&v.points||[];
+    const data=new Map(points.map(function(x){return [x.date,x.value]}));
+    const end=p.officialDate;
+    if(end && data.has(end)){
+      const day=new Date(end+'T00:00:00Z');
+      const window=[];
+      for(let i=0;i<30;i++){
+        window.push(data.get(new Date(day.getTime()-i*86400000).toISOString().slice(0,10)));
+      }
+      // Only a complete 30-day window counts; missing days are not zero.
+      if(window.every(function(x){return Number.isFinite(x)&&x>=0})){
+        const idx=rows.findIndex(function(x){return x.label==='粉丝'});
+        const yesterday=new Date(now+8*3600000-86400000).toISOString().slice(0,10);
+        const detail=(end===yesterday?'昨日':end.slice(5).replace('-','/'))+'观看 '+fmt(data.get(end));
+        rows.splice(idx+1,0,{label:'近30日观看',value:window.reduce(function(a,b){return a+b},0),delta:null,detail:detail});
+      }else{
+        today.push({label:'观看',value:data.get(end)});
+      }
+    }
+  }
   if(p.key==='github' && Array.isArray(downloads)){
     downloads.forEach(function(x){
       if(x.total||x.uniques){
@@ -1503,7 +1526,7 @@ function platCard(p, fetchedAt, now, downloads){
   const minor=rows.filter(function(m){ return !inMajor.has(m) });
   // 这张卡只要有一个格子带日增,没日增的格子就补一条等高的空行 —— 否则「粉丝」那格
   // 多出一行,同排其他格子被顶得参差不齐,手机上尤其明显。
-  const pad=major.some(function(m){ return m.delta!=null })? '<div class="d ph">&nbsp;</div>' : '';
+  const pad=major.some(function(m){ return m.delta!=null || m.detail })? '<div class="d ph">&nbsp;</div>' : '';
 
   let h='<div class="card'+(stale?' stale':'')+'">';
   h+='<div class="plat-head"><span class="plat-name">'+esc(p.name||'')+'</span>'+badge+'</div>';
@@ -1525,7 +1548,7 @@ function platCard(p, fetchedAt, now, downloads){
                         : fmt(m.value);
       return '<div class="m"><div class="v'+(q?' hot':'')+'">'+v+'</div>'+
         '<div class="k">'+esc(m.label)+'</div>'+
-        (d==null? pad : '<div class="d'+(d?(d<0?' neg':''):' zero')+'">'+(d>0?'+':'')+d+' 较昨日</div>')+
+        (m.detail? '<div class="d">'+esc(m.detail)+'</div>' : d==null? pad : '<div class="d'+(d?(d<0?' neg':''):' zero')+'">'+(d>0?'+':'')+d+' 较昨日</div>')+
         '</div>';
     }).join('')+'</div>';
   // 次区:一行小字带过。不显示日增 —— 会看日增的指标本来就该在主区。
@@ -1534,12 +1557,12 @@ function platCard(p, fetchedAt, now, downloads){
       return '<span><span class="t">'+esc(m.label)+'</span> <b>'+fmt(m.value)+'</b></span>';
     }).join('')+'</div>';
   }
-  if(p.today&&p.today.length){
+  if(today.length){
     // 标签用平台自己的日期,不写「今日」:B站的 incr_* 实测是 T-1(当天早上甚至还是 T-2),
     // 写成「今日」等于每天骗自己一次,也是我们自算 delta 和它对不上的原因。
     const dl=p.officialDate? p.officialDate.slice(5).replace('-','/') : '平台口径';
     h+='<div class="today"><span class="t">'+esc(dl)+' 平台口径:</span>'+
-      p.today.map(function(m){
+      today.map(function(m){
         return '<span><span class="t">'+esc(m.label)+'</span> <b>'+fmt(m.value)+'</b></span>';
       }).join('')+'</div>';
   }
@@ -1678,7 +1701,7 @@ function platformSection(pd, now, downloads){
     // 或者索引里那条没标题),缺了就退回只有竖线的老样子,不影响画图。
     const rel=p.releases||[], relT=p.releaseTitles||null, ser=p.series||[];
     const pick=function(fn){ return ser.filter(fn)[0] };
-    const plays=pick(function(s){return s.label==='每日播放'});
+    const plays=pick(function(s){return s.label==='每日播放'||s.label==='每日观看'});
     const fansSrc=pick(function(s){return s.label==='粉丝'||s.label==='订阅'});
     // 日增有两个来源,平台口径优先:YouTube Analytics 直接按天给
     // subscribersGained/Lost;拿不到的平台才退回「本地累计快照就地差分」——
@@ -1695,7 +1718,7 @@ function platformSection(pd, now, downloads){
     if(plays&&(plays.points||[]).length>=3&&gain&&gain.points.length>=3){
       const dates=unionDates([plays.points,gain.points]);
       const labs=dates.map(function(x){return x.slice(5)});
-      cards.push(card(p.name+' · 播放 × '+gain.label, dates.length,
+      cards.push(card(p.name+' · '+(plays.label==='每日观看'?'观看':'播放')+' × '+gain.label, dates.length,
         comboChart(dates,
           {name:plays.label, values:alignTo(dates,plays.points)},
           {name:gain.label, values:alignTo(dates,gain.points), avg:gainAvg?alignTo(dates,gainAvg):null},
