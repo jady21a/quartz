@@ -1,7 +1,7 @@
 ---
 title:
   - ExactlyWhattoSay
-author: "PhilMJones"
+author: PhilMJones
 publishDate: 2017-07-26
 开始阅读:
 结束阅读:
@@ -12,7 +12,7 @@ score: "7.4"
 tags:
   - book
 scoreStar: ⭐⭐⭐☆☆
-desc: "销售培训师菲尔·M·琼斯总结的「魔法话术」：同一个请求，换种措辞就可能从被拒绝变成被接受。书中给出二十多个可直接套用的短句，帮你在销售、谈判和日常沟通中更有说服力。"
+desc: 销售培训师菲尔·M·琼斯总结的「魔法话术」：同一个请求，换种措辞就可能从被拒绝变成被接受。书中给出二十多个可直接套用的短句，帮你在销售、谈判和日常沟通中更有说服力。
 totalPage: "148"
 currentPage:
 myRate:

@@ -22,7 +22,7 @@
     "开始阅读": "2026-12-22",
     "听读": "先听后看",
     "实际听读": "",
-    "进度": "1%",
+    "进度": "2%",
     "结束阅读": "",
     "tags": [
       "book"
@@ -99,7 +99,7 @@
     "publishDate": "2000-10-12",
     "myRate": "",
     "阅读状态": [
-      "正在阅读"
+      "未读完"
     ],
     "阅读方式": "",
     "totalPage": "152",
@@ -157,12 +157,41 @@
     "publishDate": "2013-10-29",
     "myRate": "",
     "阅读状态": [
-      "正在阅读"
+      "已读完"
     ],
     "阅读方式": "",
     "totalPage": "130",
     "currentPage": "",
     "添加时间": "2026-05-11",
+    "开始时间": "",
+    "开始阅读": "",
+    "听读": "先听后看",
+    "实际听读": "",
+    "进度": "",
+    "结束阅读": "",
+    "tags": [
+      "book"
+    ]
+  },
+  {
+    "file": "/read/add-book/books/Storyworthy",
+    "hasNote": false,
+    "desc": "A five-time Moth GrandSLAM winner and bestselling novelist shows how to tell a great story — and why doing so matters. Whether we realize it or not, we are always telling stories.",
+    "title": "Storyworthy",
+    "封面": "/read/add-book/covers/Storyworthy-—-Matthew-Dicks.jpg",
+    "originalTitle": "Storyworthy",
+    "author": "Matthew Dicks",
+    "scoreStar": "",
+    "score": "",
+    "publishDate": "2018-05-15",
+    "myRate": "",
+    "阅读状态": [
+      "未开始"
+    ],
+    "阅读方式": "",
+    "totalPage": "370",
+    "currentPage": "",
+    "添加时间": "2027-01-01",
     "开始时间": "",
     "开始阅读": "",
     "听读": "先听后看",
@@ -186,7 +215,7 @@
     "publishDate": "2011-11-01",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "619",
@@ -389,7 +418,7 @@
     "publishDate": "2011-1",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "255",
@@ -399,7 +428,7 @@
     "开始阅读": "2026-10-27",
     "听读": "先听后看",
     "实际听读": "先看后听",
-    "进度": "33%",
+    "进度": "36%",
     "结束阅读": "",
     "tags": [
       "book"
@@ -488,6 +517,64 @@
     "实际听读": "只听",
     "进度": "100%",
     "结束阅读": "2026-12-31",
+    "tags": [
+      "book"
+    ]
+  },
+  {
+    "file": "/read/add-book/books/cognitive-boundaries",
+    "hasNote": false,
+    "desc": "《认知边界：认知决定你的财富》是一部告诉你如何认知事物的内在逻辑、洞悉商业本质的应用指南。 有的人可以看到财富的机会，可总是抓不住；有的人博览群书，在处理问题的时候却束手无策；有的人分析事物头头是道…",
+    "title": "认知边界：认知决定你的财富",
+    "封面": "/read/add-book/covers/认知边界：认知决定你的财富-—-凌发明.jpg",
+    "originalTitle": "",
+    "author": "凌发明",
+    "scoreStar": "",
+    "score": "",
+    "publishDate": "",
+    "myRate": "",
+    "阅读状态": [
+      "未开始"
+    ],
+    "阅读方式": "",
+    "totalPage": "224",
+    "currentPage": "",
+    "添加时间": "2027-01-01",
+    "开始时间": "",
+    "开始阅读": "",
+    "听读": "",
+    "实际听读": "",
+    "进度": "",
+    "结束阅读": "",
+    "tags": [
+      "book"
+    ]
+  },
+  {
+    "file": "/read/add-book/books/让创意更有黏性",
+    "hasNote": false,
+    "desc": "你或许相信在太空中唯一能看到的人工建筑就是万里长城，可乐能腐蚀人体骨骼，我们的大脑使用了10%；与此同时，你却记不得上周例会上领导的安排，昨天看过的那本书里写了什么，上次参加培训的主要内容…… 为什么？",
+    "title": "让创意更有黏性",
+    "封面": "/read/add-book/covers/让创意更有黏性-—-美-奇普·希思,-美-丹·希思.jpg",
+    "originalTitle": "Made to Stick: Why Some Ideas Survive and Others Die",
+    "author": "[美] 奇普·希思, [美] 丹·希思",
+    "scoreStar": "",
+    "score": "8.1",
+    "publishDate": "2014",
+    "myRate": "",
+    "阅读状态": [
+      "未开始"
+    ],
+    "阅读方式": "",
+    "totalPage": "320",
+    "currentPage": "",
+    "添加时间": "2027-01-01",
+    "开始时间": "",
+    "开始阅读": "",
+    "听读": "先听后看",
+    "实际听读": "",
+    "进度": "",
+    "结束阅读": "",
     "tags": [
       "book"
     ]
@@ -954,7 +1041,7 @@
     "publishDate": "2018-01-01",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "576",
@@ -1310,7 +1397,7 @@
     "publishDate": "2021-10-09",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "352",
@@ -1610,7 +1697,7 @@
     "publishDate": "2019-03-01",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "512",
@@ -1680,7 +1767,7 @@
     "开始阅读": "2026-10-28",
     "听读": "只看",
     "实际听读": "",
-    "进度": "1%",
+    "进度": "0%",
     "结束阅读": "",
     "tags": [
       "book"
@@ -1971,7 +2058,7 @@
     "publishDate": "2012-09-01",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "371",
@@ -2183,7 +2270,7 @@
     "publishDate": "2018-09-01",
     "myRate": "",
     "阅读状态": [
-      "未读完"
+      "正在阅读"
     ],
     "阅读方式": "",
     "totalPage": "317",
