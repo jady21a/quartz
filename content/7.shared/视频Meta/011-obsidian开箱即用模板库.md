@@ -39,7 +39,7 @@ category: obsidian
 
 ---
 
-### 一、下载
+### 一、下载·
 
 > [!tip] 整库下载
 > 👉 **[下载整库 ZIP](https://count.jz21.eu.org/dl/vault)**
